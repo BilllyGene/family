@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#120F18">
 <script>
 /* OPUS FAMILY · one file for Apps Script (file "Index") and GitHub (index.html). Keep both the same. */
-var OPUS_BUILD = 'OPUS FAMILY 2026-12-22';
+var OPUS_BUILD = 'OPUS FAMILY 2026-12-22 STORIES';
 window.__IN_GAS = /\.googleusercontent\.com$/.test(location.hostname);
 </script>
 <link rel="manifest" href="manifest.webmanifest">
@@ -192,6 +192,37 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 }
 @media (max-width:899px){.lap-only{display:none!important}}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+/* linking */
+.lkr{display:flex;align-items:center;gap:6px;border-top:1px solid var(--line)}.lkr:first-child{border-top:0}.lkr .row{border-top:0;flex:1;min-width:0}
+.ux{width:34px;height:34px;flex:0 0 34px;border-radius:17px;border:1px solid var(--line2);background:transparent;color:var(--muted);font-size:16px;font-weight:800}
+.ux.on{width:auto;flex:none;padding:0 10px;color:var(--bad);border-color:var(--bad);font-size:12.5px}
+.row.add b{color:var(--brand)}.mi.a{background:transparent;border:1.5px dashed var(--brand);color:var(--brand);font-size:18px}
+.pick{min-height:36px;padding:0 14px;border-radius:999px;border:0;background:var(--brand);color:var(--on);font-weight:800;font-size:13px;flex:none}
+.pick.s{background:transparent;border:1.5px solid var(--line2);color:var(--text)}.pick.s.on{border-color:var(--bad);color:var(--bad)}
+.steps{display:flex;gap:6px;margin:0 0 12px}.steps i{flex:1;height:5px;border-radius:3px;background:var(--raised2)}.steps i.on{background:var(--brand)}
+.lnk{display:block;margin:0 auto;background:none;border:0;color:var(--brand);font-weight:800;font-size:13.5px;padding:8px 2px;text-decoration:underline;text-underline-offset:3px}
+.warnc{border-left:4px solid var(--warn)}.warnc p{margin:0 0 4px}
+.mg{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin:0 0 10px}.mg>div{background:var(--raised);border-radius:12px;padding:10px;min-width:0}.mg small{display:block;font-size:11px;color:var(--muted);font-weight:800}.mg b{font-size:14px;overflow-wrap:anywhere}
+.mv{margin:0;padding:0 0 0 18px;font-size:13.5px;color:var(--text2)}.mv li{margin:4px 0}
+/* stories, questions, keeper */
+.mem{border-top:1px solid var(--line);padding:9px 0}.mem:first-child{border-top:0}
+.mem p{margin:0;font-size:14px;white-space:pre-wrap;color:var(--text)}
+.mem .by{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:5px;font-size:12px;color:var(--muted);font-weight:700}
+.mem .by .grow{flex:1}
+.tiny{min-height:30px;padding:0 10px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--text);font-weight:800;font-size:12px}
+.tiny.p{background:var(--brand);border-color:var(--brand);color:var(--on)}.tiny.on{border-color:var(--bad);color:var(--bad)}
+.chipset{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.chipset button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);background:var(--card);color:var(--text2);font-size:13px;font-weight:700}
+.chipset button[aria-pressed=true]{background:var(--tint);border-color:var(--brand);color:var(--brand)}
+.lock{display:flex;gap:8px;align-items:flex-start;background:var(--tint);color:var(--brand);border-radius:14px;padding:10px 12px;font-size:13px;font-weight:700;margin:0 0 12px}
+.qa{font-size:13.5px;font-weight:800;color:var(--text);margin:14px 2px 2px}.qa small{display:block;font-weight:600;color:var(--muted);font-size:12px}
+.bars .bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 28px;gap:8px;align-items:center;font-size:13px;margin:6px 0}
+.bars .bar i{display:block;height:9px;border-radius:999px;background:var(--raised2);overflow:hidden}.bars .bar i i{height:9px;background:var(--brand)}
+.bars .bar b{text-align:right}
+.qt{font-size:13.5px;border-left:3px solid var(--brand);padding:2px 0 2px 10px;margin:8px 0}.qt small{display:block;color:var(--muted);font-size:11.5px;font-weight:700}
+.sibr{display:grid;grid-template-columns:minmax(0,1fr) 74px 92px;gap:6px;margin:0 0 6px}
+.sibr input,.sibr select{min-height:44px;border-radius:12px;border:1px solid var(--line2);background:var(--card);color:var(--text);font:500 15px "Plus Jakarta Sans",sans-serif;padding:0 10px;width:100%}
+.sg{border-top:1px solid var(--line);padding:10px 0}.sg:first-child{border-top:0}.sg b{display:block;font-size:14px}.sg small{display:block;font-size:12px;color:var(--muted);margin:2px 0 8px}.sg .btns{display:flex;gap:6px;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -200,11 +231,13 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   <div class="kente" aria-hidden="true"></div>
   <h1 id="lgH">Welcome</h1>
   <p id="lgP">Type your name and your 4-number PIN.</p>
+  <label class="fl" id="lgCodeW" hidden>Family code (from the owner)<input id="lgCode" autocomplete="off" autocapitalize="characters"></label>
   <label class="fl">Your name<input id="lgName" autocomplete="username" autocapitalize="words"></label>
   <label class="fl">PIN (4 numbers)<input id="lgPin" type="password" inputmode="numeric" maxlength="4" autocomplete="current-password"></label>
   <label class="fl" id="lgPin2W" hidden>The same PIN again<input id="lgPin2" type="password" inputmode="numeric" maxlength="4" autocomplete="new-password"></label>
   <p class="err" id="lgErr"></p>
   <button type="button" class="cta" data-a="login" id="lgBtn">Sign in</button>
+  <button type="button" class="lnk" data-a="lgJoin" id="lgJoin" hidden>New here? Join the family with a code</button>
   <p class="foot" id="lgFoot"></p>
 </div></div>
 
@@ -263,7 +296,8 @@ var fem=function(p){return /^f/i.test(p.g||'')};
 var list=function(s){return String(s||'').split(/[,;\/]/).map(function(x){return x.replace(/\s+/g,' ').trim()}).filter(Boolean)};
 var trunc=function(s,n){return s.length>n?s.slice(0,n-1)+'…':s};
 var MON=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
-var ROM=['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
+var ROM=['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX'];
+var rom=function(n){return ROM[n]||String(n)};
 var TOO_OLD=110;
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k)||'';if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return ''}}
 function today(){var t=new Date();t.setHours(0,0,0,0);return t}
@@ -279,7 +313,7 @@ function run(fn,args,label){busy(true,label||'Saving…');return call.apply(null
 
 /* ---------- state ---------- */
 var S={token:store('opus_token'),data:null,tab:'home',mode:(innerWidth>=900?'whole':'one'),pseg:'people',focus:'',lap:'',fold:{},open:{},q:'',famSel:'',ra:'',rb:'',zoom:+(store('opus_zoom')||0)||0,form:null,sheet:null,push:null};
-var P=[],by={},kids={},parts={},gen={},blood={},FAM={};
+var P=[],by={},kids={},parts={},gen={},blood={},FAM={},GL={},COMP={},CSIZE={},MAINC=-1;
 var me=function(){return S.data?S.data.me:{name:'',role:'Viewer',person:''}};
 var canEdit=function(){var r=me().role;return r==='Owner'||r==='Editor'};
 var isOwner=function(){return me().role==='Owner'};
@@ -297,6 +331,15 @@ function build(){
   P.forEach(function(p){list(p.s).forEach(function(n){var q=find(n);if(q&&q!==p){add(p,q);add(q,p)}})});
   Object.keys(kids).forEach(function(k){kids[k].sort(function(a,b){return(yr(a.b)||9999)-(yr(b.b)||9999)})});
   (d.families||[]).forEach(function(f){var h=find(f.head);if(h)FAM[h.n]={name:f.name,note:f.note}});
+  /* generations: a parent is one row up, a child one row down, a husband or wife the same row.
+     Each joined-up group is counted from its own oldest known ancestor, who is Generation I. */
+  GL={};COMP={};CSIZE={};MAINC=-1;
+  var seeds=P.slice(),rr=by[rootName()];if(rr){seeds.splice(seeds.indexOf(rr),1);seeds.unshift(rr)}
+  var nc=0;seeds.forEach(function(s0){if(COMP[s0.n]!=null)return;var c=nc++,q=[s0],mem=[s0];COMP[s0.n]=c;GL[s0.n]=0;
+    while(q.length){var x=q.shift(),L=GL[x.n],nb=[];if(x.fp)nb.push([x.fp,L-1]);if(x.mp)nb.push([x.mp,L-1]);(kids[x.n]||[]).forEach(function(k){nb.push([k,L+1])});(parts[x.n]||[]).forEach(function(y){nb.push([y,L])});
+      nb.forEach(function(e){var y=e[0];if(COMP[y.n]==null){COMP[y.n]=c;GL[y.n]=e[1];q.push(y);mem.push(y)}})}
+    var mn=Math.min.apply(null,mem.map(function(m){return GL[m.n]}));mem.forEach(function(m){GL[m.n]=GL[m.n]-mn+1});CSIZE[c]=mem.length});
+  if(rr)MAINC=COMP[rr.n];
   var r=by[rootName()];if(!r)return;
   var q=[[r,1]];while(q.length){var x=q.shift(),p=x[0];if(gen[p.n])continue;gen[p.n]=x[1];blood[p.n]=1;(kids[p.n]||[]).forEach(function(c){q.push([c,x[1]+1])})}
 }
@@ -306,7 +349,21 @@ var isBlood=function(p){return !!blood[p.n]};
 var other=function(c,p){return c.fp===p?c.mp:c.mp===p?c.fp:null};
 function years(p){var b=yr(p.b),d=yr(p.d);return b&&d?b+'–'+d:b?'b. '+b:d?'d. '+d:''}
 function ini(n){var w=n.replace(/[’'()]/g,'').split(/[\s-]+/).filter(Boolean);return((w[0]||'?')[0]+(w.length>1?w[w.length-1][0]:'')).toUpperCase()}
-function genOf(p){if(gen[p.n])return gen[p.n];var b=SP(p).filter(isBlood)[0];return b?gen[b.n]:null}
+function genOf(p){return p&&COMP[p.n]===MAINC&&MAINC>=0?GL[p.n]:null}
+var rootLv=function(){return GL[rootName()]||1};
+var lone=function(p){return CSIZE[COMP[p.n]]===1&&COMP[p.n]!==MAINC};
+var byYr=function(a,b){return(yr(a.b)||9999)-(yr(b.b)||9999)||a.n.localeCompare(b.n)};
+var canLink=function(p){return !!p&&(canEdit()||me().person===p.n)};
+function above(p){var o={},q=[p];while(q.length){var x=q.shift();[x.fp,x.mp].forEach(function(y){if(y&&!o[y.n]){o[y.n]=1;q.push(y)}})}return o}
+function below(p){var o={},q=[p];while(q.length){var x=q.shift();K(x).forEach(function(y){if(!o[y.n]){o[y.n]=1;q.push(y)}})}return o}
+/* names that look like the same person, so nobody is entered twice */
+function nk(s){return String(s||'').toLowerCase().replace(/[^a-z0-9\s]/g,' ').replace(/\b(snr|jnr|sr|jr|mr|mrs|ms|dr|rev|madam|nana|auntie|aunty|uncle|papa|mama)\b/g,' ').replace(/\s+/g,' ').trim()}
+function lev(a,b){if(a===b)return 0;var m=a.length,n=b.length,d=[],i,j;for(i=0;i<=n;i++)d[i]=i;for(i=1;i<=m;i++){var pr=d[0];d[0]=i;for(j=1;j<=n;j++){var t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,pr+(a[i-1]===b[j-1]?0:1));pr=t}}return d[n]}
+function looksSame(x,y){var a=nk(x),b=nk(y);if(!a||!b)return false;if(a===b)return true;if(a.length>5&&b.length>5&&lev(a,b)<=2)return true;
+  var ta=a.split(' '),tb=b.split(' '),sh=ta.length<=tb.length?ta:tb,lo=ta.length<=tb.length?tb:ta,tm=function(t,u){return t===u||(t.length>2&&u.length>2&&lev(t,u)<=1)};
+  if(sh.length>=2)return sh.every(function(t){return lo.some(function(u){return tm(t,u)})});
+  return sh[0].length>2&&lo.length<=2&&lo.some(function(u){return tm(sh[0],u)})}
+function similarTo(name,pool){return(pool||P).filter(function(p){return looksSame(name,p.n)}).slice(0,6)}
 function fullDate(s){s=String(s||'').trim();var m;
   if((m=s.match(/^(\d{1,2})\s+([A-Za-z]{3})[a-z]*\.?\s+(\d{4})$/))){var mo=MON.indexOf(m[2].toLowerCase());return mo<0?null:{d:+m[1],m:mo,y:+m[3]}}
   if((m=s.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/)))return{d:+m[1],m:+m[2]-1,y:+m[3]};
@@ -402,7 +459,7 @@ function elbow(ax,ay,by_,cx,cy){
 function tree(sel,scale){
   var L=lay(),lit=litSet(sel),s='';
   s+='<svg class="tr" viewBox="0 0 '+L.w+' '+L.h+'" width="'+Math.round(L.w*scale)+'" height="'+Math.round(L.h*scale)+'" role="img" aria-label="Family tree of '+esc(mainFam())+'">';
-  for(var g=0;g<L.depth;g++){var yy=PY+g*GH-(GH-H)/2;if(g%2===0)s+='<rect class="band" x="0" y="'+Math.max(0,yy)+'" width="'+L.w+'" height="'+GH+'"/>';s+='<text class="bl" x="16" y="'+(PY+g*GH+H/2+4)+'">Gen '+ROM[g+1]+'</text>'}
+  for(var g=0;g<L.depth;g++){var yy=PY+g*GH-(GH-H)/2;if(g%2===0)s+='<rect class="band" x="0" y="'+Math.max(0,yy)+'" width="'+L.w+'" height="'+GH+'"/>';s+='<text class="bl" x="16" y="'+(PY+g*GH+H/2+4)+'">Gen '+rom(rootLv()+g)+'</text>'}
   L.links.forEach(function(k){
     if(k.t==='c'){var mx=(k.x1+k.x2)/2;s+='<path class="ln" d="M'+k.x1+','+k.y+'H'+k.x2+'"/><circle class="rg" cx="'+(mx-3)+'" cy="'+k.y+'" r="4.5"/><circle class="rg" cx="'+(mx+3)+'" cy="'+k.y+'" r="4.5"/>';return}
     k.kids.forEach(function(c){s+='<path class="ln" style="stroke:'+branchColour(c.c)+';opacity:.75" d="'+elbow(k.ax,k.ay,k.by,c.x,c.y)+'"/>'});
@@ -423,7 +480,7 @@ function tree(sel,scale){
 /* ---------- icons ---------- */
 var IC={home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',tree:'<circle cx="12" cy="5" r="2.5"/><circle cx="5.5" cy="18" r="2.5"/><circle cx="18.5" cy="18" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M12 7.5V12M5.5 15.5V12h13v3.5M12 12v3.5"/>',people:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.6 3-5.5 6-5.5s5.4 1.9 6 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.6c2.8-.3 4.7 1.4 5.2 4.4"/>',more:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',plus:'<path d="M12 5v14M5 12h14"/>',search:'<circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/>',link:'<path d="M9 7H6a5 5 0 0 0 0 10h3M15 7h3a5 5 0 0 1 0 10h-3M8 12h8"/>',key:'<circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l2 2M14 9l2 2"/>'};
 function ic(k,s){return '<svg width="'+(s||22)+'" height="'+(s||22)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[k]+'</svg>'}
-var LOGO='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 21v-8M12 13 7 8M12 13l5-5M12 10V4"/><circle cx="7" cy="7" r="2"/><circle cx="17" cy="7" r="2"/><circle cx="12" cy="3.5" r="1.8"/></svg>';
+var LOGO='<svg width="22" height="22" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><circle cx="53.0" cy="32.0" r="2.6" opacity=".8"/><circle cx="46.8" cy="46.8" r="2.6" opacity=".8"/><circle cx="32.0" cy="53.0" r="2.6" opacity=".8"/><circle cx="17.2" cy="46.8" r="2.6" opacity=".8"/><circle cx="11.0" cy="32.0" r="2.6" opacity=".8"/><circle cx="17.2" cy="17.2" r="2.6" opacity=".8"/><circle cx="32.0" cy="11.0" r="2.6" opacity=".8"/><circle cx="46.8" cy="17.2" r="2.6" opacity=".8"/><circle cx="32.0" cy="20.0" r="3.6"/><circle cx="42.4" cy="38.0" r="3.6"/><circle cx="21.6" cy="38.0" r="3.6"/><circle cx="32" cy="32" r="5.4" fill="#E8A80C"/></svg>';
 
 /* ---------- shared pieces ---------- */
 function avat(p,big){return '<span class="av'+(fem(p)?' f':'')+(p.d||tooOld(p)?' dd':'')+(big?' big':'')+'">'+esc(ini(p.n))+'</span>'}
@@ -438,36 +495,84 @@ function personBody(p,lap){
   var died=p.d?(p.d+(ageOf(p)?' · '+ageOf(p):'')):tooOld(p)?'Not known':(ageOf(p)||'Not known');
   var h='<div class="card"><div class="who">'+avat(p,true)+'<div><h4>'+esc(p.n)+youTag(p)+'</h4>'+(r&&r!=='you'?'<span class="pill">'+esc(r.charAt(0).toUpperCase()+r.slice(1))+'</span> ':'')+'<span class="pill n">'+esc(famName(fh))+'</span>'+(isBlood(p)?'':' <span class="pill n">Married in</span>')+'</div></div>'+
     '<div class="fx"><div><small>Born</small><b>'+esc(p.b||'Not known')+'</b></div><div><small>'+(p.d||tooOld(p)?'Died':'Age')+'</small><b>'+esc(died)+'</b></div><div><small>Children</small><b>'+ks.length+'</b></div></div>'+
-    (p.note?'<p class="pn">'+esc(p.note)+'</p>':'')+'</div>';
-  h+='<div class="caps">Parents</div><div class="card">'+(p.fp||p.mp?[p.fp,p.mp].filter(Boolean).map(function(x){return prow(x)}).join(''):'<div class="row"><span class="mi w">!</span><span class="t"><b>Not recorded</b><small>'+(canEdit()?'Add a father or mother with Edit':'Nobody has added them yet')+'</small></span></div>')+'</div>';
-  if(ps.length)h+='<div class="caps">Married to</div><div class="card">'+ps.map(function(x){return prow(x)}).join('')+'</div>';
-  if(ks.length){h+='<div class="caps">Children</div><div class="card">';
+    '</div>'+storyBlock(p,own0(p));
+  var cl=canLink(p),own=own0(p),pr='';
+  [['father',p.fp],['mother',p.mp]].forEach(function(x){if(x[1])pr+=lrow(x[1],'parent',p);else if(cl)pr+=addRow(x[0],p,'Add or link '+(own?'your ':'a ')+x[0],'Pick them if they are in the family already, or add them')});
+  h+='<div class="caps">Parents</div><div class="card">'+(pr||'<div class="row"><span class="mi w">!</span><span class="t"><b>Not recorded</b><small>Nobody has added them yet</small></span></div>')+'</div>';
+  if(ps.length||cl)h+='<div class="caps">Married to</div><div class="card">'+ps.map(function(x){return lrow(x,'spouse',p)}).join('')+(cl?addRow('spouse',p,'Add or link a '+spWord(p),ps.length?'Another marriage':'Pick them if they are in the family already, or add them'):'')+'</div>';
+  if(ks.length||cl){h+='<div class="caps">Children</div><div class="card">';
     var groups=ps.map(function(s){return{s:s,k:ks.filter(function(c){return other(c,p)===s})}}).filter(function(g){return g.k.length});
-    var lone=ks.filter(function(c){return ps.indexOf(other(c,p))<0});if(lone.length)groups.push({s:null,k:lone});
-    groups.forEach(function(g){var fn=famOf(g.k[0]);if(groups.length>1||fn!==famName(fh))h+='<p class="sub">'+(g.s?'With '+esc(g.s.n):'Other parent not recorded')+(fn!==famName(fh)?' · '+esc(fn):'')+'</p>';h+=g.k.map(function(c){return prow(c)}).join('')});h+='</div>'}
+    var nop=ks.filter(function(c){return ps.indexOf(other(c,p))<0});if(nop.length)groups.push({s:null,k:nop});
+    groups.forEach(function(g){var fn=famOf(g.k[0]);if(groups.length>1||fn!==famName(fh))h+='<p class="sub">'+(g.s?'With '+esc(g.s.n):'Other parent not recorded')+(fn!==famName(fh)?' · '+esc(fn):'')+'</p>';h+=g.k.map(function(c){return lrow(c,'child',p)}).join('')});
+    if(cl)h+=addRow('child',p,'Add or link a child','Born to '+esc(p.n)+(ps.length===1?' and '+esc(ps[0].n):''));h+='</div>'}
   var sib=[];[p.fp,p.mp].forEach(function(x){if(x)K(x).forEach(function(c){if(c!==p&&sib.indexOf(c)<0)sib.push(c)})});
   if(sib.length)h+='<div class="caps">Brothers and sisters</div><div class="card">'+sib.map(function(c){return prow(c,(p.fp&&p.mp&&!(c.fp===p.fp&&c.mp===p.mp))?'half':'')}).join('')+'</div>';
-  h+='<div class="acts">'+(canEdit()?'<button type="button" class="act" data-a="edit"><i>✎</i>Edit</button><button type="button" class="act" data-a="child"><i>+</i>Add child</button><button type="button" class="act" data-a="spouse"><i>+</i>Add spouse</button>':'')+
+  h+='<div class="acts">'+(canEdit()||own?'<button type="button" class="act" data-a="edit"><i>✎</i>Edit '+(own?'my':'this')+' record</button>':'')+(canEdit()&&P.length>1?'<button type="button" class="act" data-a="merge" data-n="'+esc(p.n)+'"><i>=</i>Same person as…</button>':'')+(cl&&(p.fp||p.mp)?'<button type="button" class="act" data-a="sibs" data-n="'+esc(p.n)+'"><i>+</i>Add brothers and sisters</button>':'')+
     '<button type="button" class="act" data-a="relate"><i>'+ic('link',14)+'</i>How related?</button><button type="button" class="act" data-a="onefam" data-n="'+esc(p.n)+'"><i>'+ic('people',14)+'</i>Their family</button><button type="button" class="act" data-a="ontree" data-n="'+esc(p.n)+'"><i>'+ic('tree',14)+'</i>On the whole tree</button></div>';
   return h;
 }
 
+var own0=function(p){return !!p&&me().person===p.n};
+var first=function(n){return String(n||'').split(' ')[0]};
+function storyBlock(p,own){
+  var h='<div class="caps">Their story</div><div class="card">'+(p.note?'<p class="pn" style="margin:0">'+esc(p.note)+'</p>':'<p class="hint" style="margin:0">'+(canEdit()||own?'How they lived and what they were like, in a few lines. Add it with Edit.':'No story yet.')+'</p>')+'</div>';
+  var l=(S.data.stories||[]).filter(function(x){return x.about===p.n}),k=me().keeper;
+  h+='<div class="caps">Stories and memories</div><div class="card">'+l.map(function(x){
+    var act='';if(k)act+='<button type="button" class="tiny'+(x.shown?'':' p')+'" data-a="stShow" data-id="'+esc(x.id)+'" data-v="'+(x.shown?'0':'1')+'">'+(x.shown?'Hide':'Show')+'</button>';
+    if(k||x.mine)act+='<button type="button" class="tiny" data-a="stEdit" data-id="'+esc(x.id)+'">Edit</button><button type="button" class="tiny" data-a="stDel" data-id="'+esc(x.id)+'">Remove</button>';
+    return '<div class="mem"><p>'+esc(x.text)+'</p><div class="by"><span>'+esc(x.writer)+(x.writer===me().name?' (you)':'')+' · '+esc(x.added)+'</span>'+(!x.shown?'<span class="pill w">'+(k?'Hidden':'Waiting for the keeper')+'</span>':'')+'<span class="grow"></span>'+act+'</div></div>'}).join('')+
+    '<button type="button" class="row add" data-a="story" data-n="'+esc(p.n)+'"><span class="mi a">+</span><span class="t"><b>Write about '+esc(own?'yourself':first(p.n))+'</b><small>A memory, what they were like, something they taught you</small></span><span class="chev">›</span></button></div>';
+  return h}
+function spWord(p){return fem(p)?'husband':p.g==='Male'?'wife':'husband or wife'}
+function lrow(x,rel,who){var r=prow(x);if(!canLink(who))return r;return '<div class="lkr">'+r+'<button type="button" class="ux" data-a="unlink" data-rel="'+rel+'" data-w="'+esc(who.n)+'" data-o="'+esc(x.n)+'" aria-label="Take away the link to '+esc(x.n)+'">×</button></div>'}
+function addRow(rel,who,label,sub){return '<button type="button" class="row add" data-a="lk" data-rel="'+rel+'" data-n="'+esc(who.n)+'"><span class="mi a">+</span><span class="t"><b>'+esc(label)+'</b><small>'+sub+'</small></span><span class="chev">›</span></button>'}
+function dispRow(x,tag){return '<div class="row">'+avat(x)+'<span class="t"><b>'+esc(x.n)+'</b><small>'+esc(years(x)||'no year yet')+'</small></span><span class="pill g">'+esc(tag||'Linked')+'</span></div>'}
+
 /* ---------- screens ---------- */
 function vHome(){
   var up=upcoming(30),soon=up.filter(function(x){return x.dd<=2}).length,depth=0;
-  Object.keys(gen).forEach(function(k){depth=Math.max(depth,gen[k])});
+  P.forEach(function(p){var g=genOf(p);if(g)depth=Math.max(depth,g)});
   var perGen=[];for(var g=1;g<=depth;g++)perGen.push(P.filter(function(p){return genOf(p)===g}).length);var mx=Math.max.apply(null,[1].concat(perGen));
+  var g1=P.filter(function(p){return genOf(p)===1}).sort(byYr),oldest=genOf(by[rootName()])===1?rootName():(g1[0]?g1[0].n:rootName());
   var fams=families();
   var h='<div class="hd ph-only">'+brand()+'<button type="button" class="ib" data-a="go" data-s="more" aria-label="Birthday alerts">'+ic('bell',20)+(soon?'<span class="bub">'+soon+'</span>':'')+'</button></div><div class="kente ph-only" aria-hidden="true"></div>';
   if(!P.length)return h+'<div class="card empty"><h4>The tree is empty</h4><p>'+(canEdit()?'Start with the oldest person you know, then add their children.':'Nobody has been added yet.')+'</p>'+(canEdit()?'<button type="button" class="cta" data-a="add">'+ic('plus',20)+'Add the first person</button>':'')+'</div>';
   h+='<div class="ttl lap-only"><h3>Home</h3></div><div class="grid2"><div>';
-  h+='<div class="card hero"><div class="l">The family</div><div class="v">'+P.length+' people</div><p>'+depth+' generations from '+esc(rootName())+' · '+P.filter(living).length+' living · '+fams.length+' families</p>'+
-    perGen.map(function(n,i){return '<div class="hb"><span>'+ROM[i+1]+'</span><i><i style="width:'+Math.round(n/mx*100)+'%"></i></i><b>'+n+'</b></div>'}).join('')+'</div>';
+  h+='<div class="card hero"><div class="l">The family</div><div class="v">'+P.length+(P.length===1?' person':' people')+'</div><p>'+depth+(depth===1?' generation':' generations')+', from '+esc(oldest)+' · '+P.filter(living).length+' living · '+fams.length+(fams.length===1?' family':' families')+'</p>'+
+    perGen.map(function(n,i){return '<div class="hb"><span>'+rom(i+1)+'</span><i><i style="width:'+Math.round(n/mx*100)+'%"></i></i><b>'+n+'</b></div>'}).join('')+'</div>';
   if(canEdit())h+='<button type="button" class="cta" data-a="add">'+ic('plus',20)+'Add a person</button>';
+  h+=homeCards();
   h+='</div><div><div class="caps">Birthdays coming up</div><div class="card">'+(up.length?up.map(function(x){return '<button type="button" class="row" data-k="'+esc(x.p.n)+'">'+avat(x.p)+'<span class="t"><b>'+esc(x.p.n)+youTag(x.p)+' turns '+x.age+'</b><small>'+esc(dstr(x.nx))+(x.dd===0?' · today':x.dd===1?' · tomorrow':' · in '+x.dd+' days')+'</small></span><span class="pill g">'+(x.dd<=2?'Alert sent':'Alert '+esc(dshort(x.al)))+'</span></button>'}).join(''):'<div class="row"><span class="t"><small>No birthdays in the next 30 days. Birthdays need a full date in Born, such as 28 Dec 1947.</small></span></div>')+'</div>';
   if(canEdit()){var todo=P.filter(function(p){return !p.b}).map(function(p){return[p,'Birth year missing']}).concat(P.filter(function(p){return isBlood(p)&&p.n!==rootName()&&!p.fp&&!p.mp}).map(function(p){return[p,'Parents not recorded']}));
     if(todo.length)h+='<div class="caps">Finish these records</div><div class="card">'+todo.slice(0,S.allTodo?999:6).map(function(x){return '<button type="button" class="row" data-k="'+esc(x[0].n)+'"><span class="mi w">!</span><span class="t"><b>'+esc(x[0].n)+'</b><small>'+x[1]+'</small></span><span class="chev">›</span></button>'}).join('')+(todo.length>6&&!S.allTodo?'<button type="button" class="row" data-a="allTodo"><span class="t"><b>Show all '+todo.length+'</b></span></button>':'')+'</div>'}
   return h+'</div></div>';
+}
+function suggestions(){var no=S.data.noSuggest||[],out=[];S.noSug=S.noSug||{};
+  /* a family name is the last word of a name, or a family named in Families; first names like Kwesi are shared too widely to count */
+  var ROLEW=/^(father|mother|grandfather|grandmother|uncle|aunt|cousin|sister|brother|wife|husband|son|daughter|partner|side|great)$/;
+  var last=function(n){var w=nk(n).split(' ').filter(function(t){return t.length>2});var l=w.length>1?w[w.length-1]:'';return ROLEW.test(l)?'':l};
+  var famw=function(q){var f=FAM[famHead(q).n];return f&&f.name?nk(f.name).split(' ').filter(function(t){return t.length>2&&t!=='family'}):[]};
+  P.forEach(function(c){if((c.fp&&c.mp)||!canLink(c))return;var cy=yr(c.b),cl=last(c.n);if(!cy||!cl)return;var B=below(c),best=null;
+    P.forEach(function(q){if(q===c||B[q.n]||!q.g)return;if(fem(q)?c.mp:c.fp)return;var qy=yr(q.b);if(!qy||cy-qy<16||cy-qy>55)return;
+      var k=nk(c.n)+'|'+nk(q.n);if(no.indexOf(k)>=0||S.noSug[k])return;
+      if(last(q.n)!==cl&&famw(q).indexOf(cl)<0)return;
+      var sc=(last(q.n)===cl?3:2)+(K(q).length?1:0)+(fem(q)?0:1);if(!best||sc>best.sc)best={c:c,q:q,sc:sc,tok:cl,age:cy-qy}});
+    if(best)out.push(best)});
+  return out.sort(function(a,b){return b.sc-a.sc}).slice(0,3)}
+function homeCards(){
+  var d=S.data,h='',u=me(),r=by[rootName()];
+  var sg=suggestions();if(sg.length)h+='<div class="caps">Could these be linked?</div><div class="card">'+sg.map(function(x){var w=fem(x.c)?'daughter':x.c.g==='Male'?'son':'child',T=x.tok.charAt(0).toUpperCase()+x.tok.slice(1);
+    return '<div class="sg"><b>Could '+esc(x.c.n)+' be '+esc(x.q.n)+'’s '+w+'?</b><small>Both carry the family name '+esc(T)+', and '+esc(x.q.n)+' was '+x.age+' when '+esc(x.c.n)+' was born. Only a guess: nothing links until you say yes.</small><div class="btns"><button type="button" class="tiny p" data-a="sgYes" data-c="'+esc(x.c.n)+'" data-p="'+esc(x.q.n)+'">Yes, link</button><button type="button" class="tiny" data-a="sgNo" data-c="'+esc(x.c.n)+'" data-p="'+esc(x.q.n)+'">No</button><button type="button" class="tiny" data-a="sgLater" data-c="'+esc(x.c.n)+'" data-p="'+esc(x.q.n)+'">Not sure</button></div></div>'}).join('')+'</div>';
+  if(u.keeper){var hid=(d.stories||[]).filter(function(x){return !x.shown}).length;
+    if(hid)h+='<button type="button" class="card row" data-a="review" style="padding:12px 15px"><span class="mi w">'+hid+'</span><span class="t"><b>'+hid+(hid===1?' story is':' stories are')+' waiting for you</b><small>Show them to the family, or keep them hidden</small></span><span class="chev">›</span></button>'}
+  if(by[u.person]&&!d.answered)h+='<button type="button" class="card row" data-a="about" style="padding:12px 15px"><span class="mi">✎</span><span class="t"><b>A few words about you</b><small>Five short questions. Two minutes.</small></span><span class="chev">›</span></button>';
+  if(!by[u.person])h+='<div class="card warnc"><p><b>You are not on the tree yet</b></p><p class="hint" style="margin:0 0 10px">Find your name, or add yourself, then your parents. It takes a minute.</p><button type="button" class="cta s" data-a="joinGo" style="margin:0">Find or add myself</button></div>';
+  if(isOwner()){var pend=(d.members||[]).filter(function(m){return m.pending}).length;
+    if(pend)h+='<button type="button" class="card row" data-a="go" data-s="more" style="padding:12px 15px"><span class="mi w">'+pend+'</span><span class="t"><b>'+pend+(pend===1?' person is':' people are')+' asking to join</b><small>Let them in or say no in More › Asking to join</small></span><span class="chev">›</span></button>';
+    if(d.rootPinned&&r&&(r.fp||r.mp))h+='<div class="card warnc"><p><b>The tree starts from '+esc(r.n)+'</b></p><p class="hint" style="margin:0 0 10px">'+esc(r.n)+'’s parents are in the family now, so the tree is missing the rows above. Start it from the oldest ancestor instead?</p><button type="button" class="cta s" data-a="rootAuto" style="margin:0">Start from the oldest ancestor</button></div>'}
+  if(canEdit()&&P.length>1){var l=P.filter(lone).sort(byYr);
+    if(l.length)h+='<div class="caps">Not linked to anyone yet</div><div class="card"><p class="hint" style="margin:2px 0 4px">Open each one and use Add or link to join them to their family.</p>'+l.slice(0,S.allLone?999:6).map(function(p){return prow(p,'not linked yet')}).join('')+(l.length>6&&!S.allLone?'<button type="button" class="row" data-a="allLone"><span class="t"><b>Show all '+l.length+'</b></span></button>':'')+'</div>'}
+  return h;
 }
 function zoomFor(box){var L=lay();var w=(box&&box.clientWidth)||(innerWidth-30);return Math.max(.32,Math.min(1,(w-8)/L.w))}
 function vTree(){
@@ -502,12 +607,12 @@ function vOne(p){
 function listView(){
   var r=by[rootName()];if(!r)return '';
   var GC=function(d){return d===0?'var(--brand)':HUES[(d-1)%HUES.length]};
-  function li(p,d){var c=GC(d),ks=bkids(p),fo=folded(p),mates=SP(p).filter(function(s){return !isBlood(s)});
+  function li(p,d){var c=GC(rootLv()-1+d),ks=bkids(p),fo=folded(p),mates=SP(p).filter(function(s){return !isBlood(s)});
     var h='<li style="--c:'+c+'"><div class="lrow"><button type="button" class="tg'+(ks.length?'':' no')+'" data-tog="'+esc(p.n)+'" aria-label="'+(fo?'Open':'Fold')+' '+esc(p.n)+'">'+(fo?'▸':'▾')+'</button>'+
-      '<button type="button" class="row" data-k="'+esc(p.n)+'">'+avat(p)+'<span class="t"><b>'+esc(p.n)+youTag(p)+'</b><small>'+esc([years(p),mates.length?'married '+mates.map(function(m){return m.n}).join(', '):''].filter(Boolean).join(' · '))+'</small></span></button><span class="gn">Gen '+ROM[d+1]+'</span></div>';
+      '<button type="button" class="row" data-k="'+esc(p.n)+'">'+avat(p)+'<span class="t"><b>'+esc(p.n)+youTag(p)+'</b><small>'+esc([years(p),mates.length?'married '+mates.map(function(m){return m.n}).join(', '):''].filter(Boolean).join(' · '))+'</small></span></button><span class="gn">Gen '+rom(rootLv()+d)+'</span></div>';
     if(ks.length){
-      if(fo){var x=ks.filter(function(k){return famHead(k)!==famHead(p)})[0],n=countDesc(p);h+='<ul style="--c:'+GC(d+1)+'"><li><button type="button" class="fam" data-tog="'+esc(p.n)+'">'+esc(autoFold(p)&&x?famOf(x):'Folded')+' · '+n+(n===1?' person':' people')+' ›</button></li></ul>'}
-      else h+='<ul style="--c:'+GC(d+1)+'">'+ks.map(function(k){return li(k,d+1)}).join('')+'</ul>';
+      if(fo){var x=ks.filter(function(k){return famHead(k)!==famHead(p)})[0],n=countDesc(p);h+='<ul style="--c:'+GC(rootLv()+d)+'"><li><button type="button" class="fam" data-tog="'+esc(p.n)+'">'+esc(autoFold(p)&&x?famOf(x):'Folded')+' · '+n+(n===1?' person':' people')+' ›</button></li></ul>'}
+      else h+='<ul style="--c:'+GC(rootLv()+d)+'">'+ks.map(function(k){return li(k,d+1)}).join('')+'</ul>';
     }
     return h+'</li>'}
   return '<ul class="lt">'+li(r,0)+'</ul>';
@@ -520,9 +625,11 @@ function vPeople(){
   return h+finder();
 }
 function plist(q){
-  var m=P.filter(function(p){return !q||p.n.toLowerCase().indexOf(q)>=0}),depth=0,h='';Object.keys(gen).forEach(function(k){depth=Math.max(depth,gen[k])});
-  for(var g=1;g<=depth;g++){var l=m.filter(function(p){return genOf(p)===g});if(l.length)h+='<div class="caps">Generation '+ROM[g]+'</div><div class="card">'+l.map(function(p){return prow(p,isBlood(p)?'':'married in')}).join('')+'</div>'}
-  var o=m.filter(function(p){return genOf(p)==null});if(o.length)h+='<div class="caps">Other family lines</div><div class="card">'+o.map(function(p){return prow(p)}).join('')+'</div>';
+  var m=P.filter(function(p){return !q||p.n.toLowerCase().indexOf(q)>=0}),depth=0,h='';P.forEach(function(p){var g=genOf(p);if(g)depth=Math.max(depth,g)});
+  for(var g=1;g<=depth;g++){var l=m.filter(function(p){return genOf(p)===g}).sort(byYr);if(l.length)h+='<div class="caps">Generation '+rom(g)+(g===1?' · the oldest known':'')+'</div><div class="card">'+l.map(function(p){return prow(p,isBlood(p)?'':'married in')}).join('')+'</div>'}
+  var grp={};m.filter(function(p){return genOf(p)==null&&!lone(p)}).forEach(function(p){(grp[COMP[p.n]]=grp[COMP[p.n]]||[]).push(p)});
+  Object.keys(grp).forEach(function(c){h+='<div class="caps">Another family line, not joined to the main tree yet</div><div class="card">'+grp[c].sort(function(a,b){return GL[a.n]-GL[b.n]||byYr(a,b)}).map(function(p){return prow(p,'Gen '+rom(GL[p.n])+' of this line')}).join('')+'</div>'});
+  var o=m.filter(lone).sort(byYr);if(o.length)h+='<div class="caps">Not linked to anyone yet</div><div class="card">'+o.map(function(p){return prow(p,'not linked yet')}).join('')+'</div>';
   return h||'<p class="hint">No one by that name yet.</p>';
 }
 function famList(){
@@ -557,15 +664,19 @@ function vMore(){
   var h='<div class="ttl"><h3>More</h3></div><div class="grid2"><div>';
   h+='<div class="caps">You</div><div class="card"><div class="row">'+(by[u.person]?avat(by[u.person]):'<span class="mi">'+esc(ini(u.name))+'</span>')+'<span class="t"><b>Signed in as '+esc(u.name)+'</b><small>'+esc(u.role==='Owner'?'Owner':d.roles&&d.roles[u.role]||u.role)+'</small></span><button type="button" class="act" data-a="signout" style="min-height:38px">Sign out</button></div>'+
     '<div class="row"><span class="mi">★</span><span class="t"><b>Which one is you</b><small>Shows how everyone is related to you</small></span><select class="sel" id="meSel" aria-label="Which one is you">'+opts(u.person,'Not on the tree')+'</select></div></div>';
+  h+='<div class="card"><button type="button" class="row" data-a="about"><span class="mi">✎</span><span class="t"><b>A few words about you</b><small>'+(d.answered?'Change your answers':'Five short questions. Two minutes.')+'</small></span><span class="chev">›</span></button>'+
+    (u.keeper?'<button type="button" class="row" data-a="review"><span class="mi">'+ic('people',18)+'</span><span class="t"><b>Stories to look at</b><small>'+(d.stories||[]).filter(function(x){return !x.shown}).length+' waiting · you decide what the family sees</small></span><span class="chev">›</span></button><button type="button" class="row" data-a="patterns"><span class="mi">'+ic('key',18)+'</span><span class="t"><b>Family patterns</b><small>Only the family keepers see this</small></span><span class="chev">›</span></button>':'')+'</div>';
   h+='<div class="caps">Your family</div><div class="card">';
   if(canEdit()&&mh)h+='<label class="fl" style="margin:6px 0 10px">Family name<input id="famIn" data-h="'+esc(mh.n)+'" value="'+esc(mainFam())+'" autocomplete="off"></label><button type="button" class="cta s" data-a="saveFam" data-h="'+esc(mh.n)+'">Save the family name</button>';
   else h+='<div class="row"><span class="mi">'+esc(ini(mainFam()))+'</span><span class="t"><b>'+esc(mainFam())+'</b><small>Started by '+esc(mh?mh.n:'')+'</small></span></div>';
-  if(isOwner())h+='<div class="row"><span class="mi">'+ic('tree',18)+'</span><span class="t"><b>Start the tree from</b><small>The head of the family, for everyone</small></span><select class="sel" id="rootSel" aria-label="Start the tree from">'+opts(rootName())+'</select></div>'+
+  if(isOwner())h+='<div class="row"><span class="mi">'+ic('tree',18)+'</span><span class="t"><b>Start the tree from</b><small>Automatic follows the oldest ancestor as people are linked</small></span><select class="sel" id="rootSel" aria-label="Start the tree from"><option value=""'+(d.rootPinned?'':' selected')+'>Automatic</option>'+opts(d.rootPinned?rootName():'')+'</select></div>'+
     '<div class="row"><span class="mi">'+ic('key',18)+'</span><span class="t"><b>Full birth dates</b><small>Who sees the day and month of living people</small></span><select class="sel" id="bdSel" aria-label="Who sees full birth dates"><option value="All"'+(st.birthDates!=='Editors'?' selected':'')+'>Everyone</option><option value="Editors"'+(st.birthDates==='Editors'?' selected':'')+'>Only those who can edit</option></select></div>';
+  if(isOwner())h+='<label class="fl" style="margin:12px 0 6px">Family join code<input id="jcIn" value="'+esc(st.joinCode||'')+'" placeholder="Empty: nobody can join by code" autocomplete="off"></label><p class="hint">Give it only to family. Whoever joins with it waits until you let them in. Then they can look, and add themselves with their own parents, husband or wife, and children.</p><button type="button" class="cta s" data-a="saveJc">Save the join code</button>';
   h+='</div>';
-  if(isOwner()){var ms=d.members||[];
-    h+='<div class="caps">Members</div><div class="card">'+ms.map(function(m){return '<button type="button" class="row" data-a="member" data-n="'+esc(m.name)+'"><span class="mi">'+esc(ini(m.name))+'</span><span class="t"><b>'+esc(m.name)+(m.name===u.name?'<span class="you">(you)</span>':'')+'</b><small>'+esc(m.role==='Owner'?'Owner':(d.roles[m.role]||m.role))+(m.person?' · on the tree as '+m.person:'')+(m.active?'':' · stopped')+'</small></span><span class="chev">›</span></button>'}).join('')+
-      '<button type="button" class="row" data-a="member" data-n=""><span class="mi">+</span><span class="t"><b>Add a family member</b><small>Give them a name and PIN, and say if they can only look or can add and change people</small></span></button></div>'}
+  if(isOwner()){var ms=(d.members||[]).filter(function(m){return !m.pending}),pq=(d.members||[]).filter(function(m){return m.pending});
+    if(pq.length)h+='<div class="caps">Asking to join</div><div class="card">'+pq.map(function(m){return '<div class="row"><span class="mi w">'+esc(ini(m.name))+'</span><span class="t"><b>'+esc(m.name)+'</b><small>Asked '+esc(m.added||'')+' with the join code</small></span><button type="button" class="pick" data-a="mApprove" data-n="'+esc(m.name)+'">Let in</button><button type="button" class="pick s" data-a="mDecline" data-n="'+esc(m.name)+'">No</button></div>'}).join('')+'</div>';
+    h+='<div class="caps">Members</div><div class="card">'+ms.map(function(m){return '<button type="button" class="row" data-a="member" data-n="'+esc(m.name)+'"><span class="mi">'+esc(ini(m.name))+'</span><span class="t"><b>'+esc(m.name)+(m.name===u.name?'<span class="you">(you)</span>':'')+'</b><small>'+esc(m.role==='Owner'?'Owner':(d.roles[m.role]||m.role))+(m.person?' · on the tree as '+m.person:'')+(m.keeper&&m.role!=='Owner'?' · family keeper':'')+(m.active?'':' · stopped')+'</small></span><span class="chev">›</span></button>'}).join('')+
+      '<button type="button" class="row" data-a="member" data-n=""><span class="mi">+</span><span class="t"><b>Add a family member</b><small>Give them a name and PIN, and say what they can do</small></span></button></div>'}
   h+='</div><div>';
   h+='<div class="caps">Birthday alerts</div><div class="card">'+alertsBlock()+'</div>';
   h+='<div class="caps">Download</div><div class="card"><button type="button" class="row" data-a="book"><span class="mi">PDF</span><span class="t"><b>Family book</b><small>Every family and everyone’s record</small></span><span class="chev">›</span></button><button type="button" class="row" data-a="excel"><span class="mi">XLS</span><span class="t"><b>Excel copy</b><small>People, families and marriages</small></span><span class="chev">›</span></button>'+
@@ -607,15 +718,141 @@ function pushTurnOn(){
 }
 
 /* ---------- forms ---------- */
+/* Add or link: look for the person first, add them only if they are not there */
+function lkRel(L){return L.rel==='father'||L.rel==='mother'?'parent':L.rel}
+function lkWord(L,p){return L.rel==='spouse'?spWord(p):L.rel}
+function lkValid(L){var p=by[L.who];if(!p)return[];var A=above(p),B=below(p),sp=SP(p);
+  return P.filter(function(c){if(c===p)return false;
+    if(L.rel==='father'||L.rel==='mother')return !B[c.n]&&c!==(L.rel==='father'?p.fp:p.mp)&&!(L.rel==='father'?fem(c):c.g==='Male');
+    if(L.rel==='child')return !A[c.n]&&K(p).indexOf(c)<0&&sp.indexOf(c)<0;
+    return sp.indexOf(c)<0&&!A[c.n]&&!B[c.n]})}
+function lkSuggest(L,valid){var p=by[L.who],out=[],add=function(c){if(c&&valid.indexOf(c)>=0&&out.indexOf(c)<0)out.push(c)};
+  if(L.rel==='father'&&p.mp)SP(p.mp).forEach(add);
+  if(L.rel==='mother'&&p.fp)SP(p.fp).forEach(add);
+  if(L.rel==='child')SP(p).forEach(function(s){K(s).forEach(function(c){if(!(fem(p)?c.mp:c.fp))add(c)})});
+  if(L.rel==='spouse')K(p).forEach(function(c){add(other(c,p))});
+  valid.filter(lone).sort(byYr).forEach(add);
+  var lv=GL[p.n],want=L.rel==='child'?lv+1:L.rel==='spouse'?lv:lv-1;
+  valid.filter(function(c){return COMP[c.n]===COMP[p.n]&&GL[c.n]===want}).sort(byYr).forEach(add);
+  return out.slice(0,8)}
+function lkCtx(c){var b=[years(c)||'no year yet'];if(lone(c))b.push('not linked yet');else{var r=rel(c);b.push(r&&r!=='you'?r:famOf(c))}return b.join(' · ')}
+function pickRows(l,act,label){return l.map(function(c){return '<div class="row">'+avat(c)+'<span class="t"><b>'+esc(c.n)+youTag(c)+'</b><small>'+esc(lkCtx(c))+'</small></span><button type="button" class="pick" data-a="'+act+'" data-n="'+esc(c.n)+'">'+label+'</button></div>'}).join('')}
+function lkRows(L){var valid=lkValid(L),q=nk(L.q),l=q?valid.filter(function(c){return nk(c.n).indexOf(q)>=0}).slice(0,40):lkSuggest(L,valid);
+  if(!l.length)return '<p class="hint" style="margin:8px 2px">'+(q?'No one by that name. Add them as someone new below.':'Type a name to look for them.')+'</p>';
+  return(q?'':'<p class="sub" style="margin:0 0 2px">Likely</p>')+pickRows(l,'lkpick','Link')}
+function ageMsg(L,spec){if(L.rel==='spouse')return '';var p=by[L.who],o=spec.other?by[spec.other]:null,on=spec.other||spec.newPerson.name,oy=o?yr(o.b):yr(spec.newPerson.born),py=yr(p.b);if(!oy||!py)return '';
+  var par=L.rel==='child'?p.n:on,ch=L.rel==='child'?on:p.n,pyy=L.rel==='child'?py:oy,cyy=L.rel==='child'?oy:py;
+  return pyy>cyy-12?par+' was born in '+pyy+' and '+ch+' in '+cyy+'. A parent is usually born at least 12 years before their child, so one of the years may be wrong. Link '+par+' as '+ch+'’s parent anyway?':''}
+function linkHTML(){var L=S.link,p=by[L.who];if(!p)return '';var own=me().person===p.n,w=lkWord(L,p),np=L.np||{};
+  var h='<div class="shbg" data-a="close"></div><div class="sheet" role="dialog" aria-label="Add or link"><div class="grab"></div><div class="ttl"><h3 style="font-size:17px">'+(own?'Your ':esc(p.n)+'’s ')+esc(w)+'</h3><button type="button" class="ib" data-a="close" aria-label="Close">×</button></div>';
+  if(L.step==='new')return h+'<p class="hint">Only the name is needed. A birth year alone is fine.</p><label class="fl">Full name<input id="lkN" value="'+esc(np.name||'')+'" autocomplete="off" autocapitalize="words"></label>'+
+    (L.rel==='father'||L.rel==='mother'?'':'<div class="fl">Gender<div class="seg2" role="group">'+['Male','Female'].map(function(g){return '<button type="button" data-a="gd" data-v="'+g+'" aria-pressed="'+(np.gender===g)+'">'+g+'</button>'}).join('')+'</div></div>')+
+    '<div class="two"><label class="fl">Born<input id="lkB" value="'+esc(np.born||'')+'" placeholder="1948 or 12 Mar 1948"></label><label class="fl">Died<input id="lkD" value="'+esc(np.died||'')+'" placeholder="Empty if alive"></label></div>'+
+    '<p class="err" id="lkErr">'+esc(L.err||'')+'</p><button type="button" class="cta" data-a="lkadd">Add and link</button><button type="button" class="lnk" data-a="lkstep" data-v="pick">Back to the list</button></div>';
+  if(L.step==='similar')return h+'<div class="card warnc"><p><b>Is '+esc(np.name)+' already in the family?</b></p><p class="hint" style="margin:0">These names look close. If one of them is the same person, link that one, so nobody is on the tree twice.</p></div><div class="card">'+pickRows(L.sim,'lkpick','Yes, link')+'</div><button type="button" class="cta s" data-a="lkaddsure">No, '+esc(np.name)+' is someone different</button></div>';
+  if(L.step==='confirm')return h+'<div class="card warnc"><p>'+esc(L.msg)+'</p></div><button type="button" class="cta" data-a="lkgo">Link anyway</button><button type="button" class="lnk" data-a="lkstep" data-v="'+(L.spec&&L.spec.newPerson?'new':'pick')+'">Go back</button></div>';
+  if(L.step==='slot')return h+'<div class="card warnc"><p>'+esc(L.msg)+'</p></div><button type="button" class="cta" data-a="lkreplace">Yes, change it</button><button type="button" class="cta s" data-a="lkstep" data-v="pick">No, keep it</button></div>';
+  return h+'<p class="hint">Look for them first, so nobody is entered twice.</p><label class="srch">'+ic('search',18)+'<input id="lkq" placeholder="Search names" value="'+esc(L.q||'')+'" autocomplete="off"></label>'+(L.err?'<p class="err">'+esc(L.err)+'</p>':'')+
+    '<div class="card" id="lklist">'+lkRows(L)+'</div><button type="button" class="cta s" data-a="lknew">'+ic('plus',18)+'Not in the list? Add them</button></div>';
+}
+/* Same person entered twice */
+function mgScore(p){return(p.fp?1:0)+(p.mp?1:0)+SP(p).length+K(p).length+(p.b?1:0)}
+function mgRows(M){var a=by[M.a],A=above(a),B=below(a),pool=P.filter(function(c){return c!==a&&!A[c.n]&&!B[c.n]}),q=nk(M.q),l=q?pool.filter(function(c){return nk(c.n).indexOf(q)>=0}).slice(0,40):similarTo(a.n,pool);
+  if(!l.length)return '<p class="hint" style="margin:8px 2px">'+(q?'No one by that name.':'No close names found. Type the other name to look for it.')+'</p>';
+  return(q?'':'<p class="sub" style="margin:0 0 2px">Close names</p>')+pickRows(l,'mgpick','Pick')}
+function mergeHTML(){var M=S.merge,a=by[M.a];if(!a)return '';
+  var h='<div class="shbg" data-a="close"></div><div class="sheet" role="dialog" aria-label="Same person"><div class="grab"></div><div class="ttl"><h3 style="font-size:17px">Same person as '+esc(a.n)+'?</h3><button type="button" class="ib" data-a="close" aria-label="Close">×</button></div>';
+  if(!M.keep||!by[M.keep]||!by[M.drop])return h+'<p class="hint">If someone was entered twice, pick the other copy. Everything links to one record and the copy goes.</p><label class="srch">'+ic('search',18)+'<input id="mgq" placeholder="Search names" value="'+esc(M.q||'')+'" autocomplete="off"></label><div class="card" id="mglist">'+mgRows(M)+'</div></div>';
+  var k=by[M.keep],d=by[M.drop],mv=[];
+  if(d.fp)mv.push(k.fp?(k.fp===d.fp?'Father '+d.fp.n+' (same)':'Father stays '+k.fp.n+' ('+d.fp.n+' is dropped)'):'Father '+d.fp.n);
+  if(d.mp)mv.push(k.mp?(k.mp===d.mp?'Mother '+d.mp.n+' (same)':'Mother stays '+k.mp.n+' ('+d.mp.n+' is dropped)'):'Mother '+d.mp.n);
+  SP(d).forEach(function(s){if(s!==k)mv.push('Married to '+s.n)});
+  if(K(d).length)mv.push(K(d).length+(K(d).length===1?' child: ':' children: ')+K(d).map(function(c){return c.n}).join(', '));
+  mv.push('Empty details on '+k.n+' (born, died, gender, note) are filled from the copy');
+  return h+'<div class="mg"><div><small>Keep</small><b>'+esc(k.n)+'</b><small>'+esc(years(k)||'no year')+'</small></div><button type="button" class="ib" data-a="mgswap" aria-label="Swap which one to keep">⇄</button><div><small>Remove the copy</small><b>'+esc(d.n)+'</b><small>'+esc(years(d)||'no year')+'</small></div></div>'+
+    '<div class="caps">Moves to '+esc(k.n)+'</div><div class="card"><ul class="mv">'+mv.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>'+
+    '<button type="button" class="cta" data-a="mgo">Make them one person</button><button type="button" class="lnk" data-a="mgback">Pick someone else</button></div>';
+}
+/* Joining: find yourself or add yourself, then your parents, then husband or wife and children */
+function joinRows(J){var u=me(),cl=(S.data.claimed||[]).map(nk),pool=P.filter(function(c){return cl.indexOf(nk(c.n))<0}),q=nk(J.q),
+  l=q?pool.filter(function(c){return nk(c.n).indexOf(q)>=0}).slice(0,40):similarTo(u.name,pool);
+  if(!l.length)return '<p class="hint" style="margin:8px 2px">'+(q?'No one by that name yet.':'Type your name to look for it.')+'</p>';
+  return(q?'':'<p class="sub" style="margin:0 0 2px">Could this be you?</p>')+pickRows(l,'jme','That’s me')}
+function joinHTML(){var J=S.join,u=me(),p=by[u.person],n=J.step==='parents'?2:J.step==='more'?3:1,np=J.np||{};
+  var h='<div class="shbg"></div><div class="sheet" role="dialog" aria-label="Join the family tree"><div class="grab"></div><div class="ttl"><h3>'+(n===1?'Find yourself':n===2?'Your parents':'Husband or wife, and children')+'</h3><button type="button" class="ib" data-a="jlater" aria-label="Do this later">×</button></div><div class="steps"><i class="on"></i><i'+(n>1?' class="on"':'')+'></i><i'+(n>2?' class="on"':'')+'></i></div>';
+  if(J.step==='addme')return h+'<p class="hint">Only your name is needed. A birth year alone is fine.</p><label class="fl">Your full name<input id="jN" value="'+esc(np.name!=null?np.name:u.name)+'" autocomplete="off" autocapitalize="words"></label>'+
+    '<div class="fl">Gender<div class="seg2" role="group">'+['Male','Female'].map(function(g){return '<button type="button" data-a="gd" data-v="'+g+'" aria-pressed="'+(np.gender===g)+'">'+g+'</button>'}).join('')+'</div></div>'+
+    '<label class="fl">Born<input id="jB" value="'+esc(np.born||'')+'" placeholder="1995 or 12 Mar 1995"></label>'+
+    (J.sim&&J.sim.length?'<div class="card warnc"><p><b>Is one of these you?</b></p><p class="hint" style="margin:0">Someone may have added you already.</p></div><div class="card">'+pickRows(J.sim,'jme','That’s me')+'</div><button type="button" class="cta" data-a="jaddsure">No, add me as new</button>':'<p class="err" id="jErr">'+esc(J.err||'')+'</p><button type="button" class="cta" data-a="jadd">Add me</button>')+
+    '<button type="button" class="lnk" data-a="jstep" data-v="find">Back to the list</button></div>';
+  if(n===1)return h+'<p class="hint">Look for your name. If someone added you already, pick it, so you are not on the tree twice.</p><label class="srch">'+ic('search',18)+'<input id="jq" placeholder="Search names" value="'+esc(J.q||'')+'" autocomplete="off"></label><div class="card" id="jlist">'+joinRows(J)+'</div>'+
+    '<button type="button" class="cta s" data-a="jstep" data-v="addme">'+ic('plus',18)+'I’m not in the list: add me</button><button type="button" class="lnk" data-a="jlater">Later</button></div>';
+  if(!p){J.step='find';return joinHTML()}
+  if(n===2)return h+'<p class="hint">Pick them if they are in the family already, or add them. Only names are needed.</p><div class="card">'+
+    [['father',p.fp],['mother',p.mp]].map(function(x){return x[1]?dispRow(x[1],'Your '+x[0]):addRow(x[0],p,'Add or link your '+x[0],'An uncle or grandparent may have added them already')}).join('')+'</div>'+
+    '<button type="button" class="cta" data-a="jstep" data-v="more">Next</button><button type="button" class="lnk" data-a="jlater">Later</button></div>';
+  return h+'<p class="hint">Add them now or later. Children take their father’s family name.</p><div class="card">'+SP(p).map(function(s){return dispRow(s,'Married')}).join('')+addRow('spouse',p,'Add or link your '+spWord(p),'Pick them if they are in the family already')+'</div>'+
+    '<div class="card">'+K(p).map(function(c){return dispRow(c,'Child')}).join('')+addRow('child',p,'Add or link a child','Your son or daughter')+'</div>'+
+    '<button type="button" class="cta" data-a="jdone">Finish and see my family</button><button type="button" class="lnk" data-a="jstep" data-v="parents">Back</button></div>';
+}
+var ENJOY=['Music','Football','Church','Cooking','Farming','Business','Reading','Travel','Dancing','Fashion','Films','Helping people'];
+var WATCH=['Diabetes','High blood pressure','Sickle cell','Heavy drinking','Smoking','Gambling','Pornography','Homes splitting up','Children by several partners','Debt','Anger or fighting'];
+function keeperWords(){var k=(S.data.keepers||[]).filter(function(n){return n!==me().name});if(me().keeper)k.unshift('you');if(!k.length)return 'the family keeper reads';return k.length===1?(k[0]==='you'?'you read':k[0]+' reads'):k.slice(0,-1).join(', ')+' and '+k[k.length-1]+' read'}
+function shell(title,body,close){return '<div class="shbg" data-a="'+(close||'close')+'"></div><div class="sheet" role="dialog" aria-label="'+esc(title)+'"><div class="grab"></div><div class="ttl"><h3 style="font-size:17px">'+esc(title)+'</h3><button type="button" class="ib" data-a="'+(close||'close')+'" aria-label="Close">×</button></div>'+body+'</div>'}
+function storyHTML(){var T=S.story,p=by[T.about];if(!p)return '';var k=me().keeper;
+  return shell(T.id?'Change this story':'Write about '+(own0(p)?'yourself':p.n),'<label class="fl">'+(own0(p)?'Your story':'A memory, what they were like, something they taught you')+'<textarea id="stText" rows="7" maxlength="2000">'+esc(T.text||'')+'</textarea></label>'+
+    '<p class="hint">Your name shows under it. '+(k?'As a family keeper, yours shows to the family straight away.':'New stories show to the family once the family keeper has looked at them.')+'</p><p class="err" id="stErr"></p><button type="button" class="cta" data-a="stSave">Save the story</button>')}
+function chips(g,list,sel){return '<div class="chipset" role="group">'+list.map(function(v){return '<button type="button" data-a="chip" data-g="'+g+'" data-v="'+esc(v)+'" aria-pressed="'+(sel.indexOf(v)>=0)+'">'+esc(v)+'</button>'}).join('')+'</div>'}
+function aboutHTML(){var A=S.ans;if(!A)return shell('A few words about you','<p class="hint">Loading…</p>');
+  var en=list(A.enjoys),wa=list(A.watch),other=en.filter(function(v){return ENJOY.indexOf(v)<0}).join(', '),ta=function(id,v){return '<textarea id="'+id+'" rows="3" maxlength="1500" style="display:block;width:100%;margin-top:4px;min-height:70px;border-radius:12px;border:1px solid var(--line2);background:var(--card);color:var(--text);font:500 15px Plus Jakarta Sans,sans-serif;padding:10px 12px">'+esc(v||'')+'</textarea>'};
+  return shell('A few words about you','<div class="lock"><span aria-hidden="true">🔒</span><span>Private: only '+esc(keeperWords())+' this. Nobody else in the family sees it. Skip anything you like.</span></div>'+
+    '<p class="qa">1. What do you love doing most?<small>Tick any.</small></p>'+chips('enjoy',ENJOY,en)+'<label class="fl">Something else<input id="aOther" value="'+esc(other)+'" autocomplete="off"></label>'+
+    '<p class="qa">2. What did you learn growing up that you’d want the younger ones to keep?</p>'+ta('aKept',A.kept)+
+    '<p class="qa">3. Who in the family has shaped you most, and how?</p>'+ta('aShaped',A.shaped)+
+    '<p class="qa">4. Is there something your household has been through that the next generation should understand?<small>Only if you want to share.</small></p>'+ta('aThrough',A.through)+
+    '<p class="qa">5. What would you love our family to be known for in 50 years?</p>'+ta('aKnown',A.known)+
+    '<div class="caps" style="margin-top:20px">What runs in our family</div><p class="hint">Anything the younger ones should watch out for, in your own life or in the family in general. Tick what fits. This stays private too.</p>'+chips('watch',WATCH,wa)+
+    '<label class="fl">Anything else, in your own words (optional)<input id="aWatchNote" value="'+esc(A.watchNote||'')+'" autocomplete="off"></label><button type="button" class="cta" data-a="aSave">Save</button>','aClose')}
+function countList(rows,key){var c={};rows.forEach(function(r){list(r[key]).forEach(function(v){c[v]=(c[v]||0)+1})});return Object.keys(c).map(function(k){return[k,c[k]]}).sort(function(a,b){return b[1]-a[1]})}
+function bars(l){var mx=Math.max.apply(null,[1].concat(l.map(function(x){return x[1]})));return '<div class="bars">'+l.slice(0,12).map(function(x){return '<div class="bar"><span>'+esc(x[0])+'</span><i><i style="width:'+Math.round(x[1]/mx*100)+'%"></i></i><b>'+x[1]+'</b></div>'}).join('')+'</div>'}
+function treeFacts(){var depth=0;P.forEach(function(p){var g=genOf(p);if(g)depth=Math.max(depth,g)});var rows=[];
+  for(var g=1;g<depth;g++){var par=P.filter(function(p){return genOf(p)===g&&K(p).length});if(!par.length)continue;
+    var couples={},kidsN=0,multi=0,ages=[];par.forEach(function(p){var ks=K(p),o={};ks.forEach(function(c){var x=other(c,p);o[x?x.n:'?']=1;var k=[p.n,x?x.n:'?'].sort().join('|');couples[k]=(couples[k]||{});couples[k][c.n]=1});if(Object.keys(o).filter(function(n){return n!=='?'}).length>1)multi++;
+      var py=yr(p.b),fy=Math.min.apply(null,ks.map(function(c){return yr(c.b)||9999}));if(py&&fy<9999)ages.push(fy-py)});
+    var cs=Object.keys(couples);cs.forEach(function(k){kidsN+=Object.keys(couples[k]).length});
+    rows.push('<div class="fact" style="display:block;border-top:1px solid var(--line);padding:8px 0"><b style="color:var(--text)">Generation '+rom(g)+'</b><small style="display:block;color:var(--muted)">'+(cs.length?(kidsN/cs.length).toFixed(1)+' children per couple':'')+(ages.length?' · first child at '+Math.round(ages.reduce(function(a,b){return a+b},0)/ages.length)+' on average':'')+' · '+multi+(multi===1?' person':' people')+' with children by more than one partner</small></div>')}
+  return rows.join('')||'<p class="hint" style="margin:0">Link more parents and children to see this.</p>'}
+function patternsHTML(){var R=S.pat;if(!R)return shell('Family patterns','<p class="hint">Loading…</p>');
+  var q=function(key,title){var l=R.filter(function(r){return r[key]});return l.length?'<div class="caps">'+title+'</div><div class="card">'+l.map(function(r){return '<div class="qt">'+esc(r[key])+'<small>'+esc(r.member)+(r.person&&r.person!==r.member?' · '+esc(r.person):'')+'</small></div>'}).join('')+'</div>':''};
+  var en=countList(R,'enjoys'),wa=countList(R,'watch'),notes=R.filter(function(r){return r.watchNote});
+  return shell('Family patterns','<div class="lock"><span aria-hidden="true">🔒</span><span>Only the family keepers see this page. It shows what people chose to write, and plain counts from the tree.</span></div>'+
+    '<div class="caps">What we love · from '+R.length+(R.length===1?' answer':' answers')+'</div><div class="card">'+(en.length?bars(en):'<p class="hint" style="margin:0">No answers yet.</p>')+'</div>'+
+    '<div class="caps">What runs in the family</div><div class="card">'+(wa.length?bars(wa):'<p class="hint" style="margin:0">Nothing ticked yet.</p>')+notes.map(function(r){return '<div class="qt">'+esc(r.watchNote)+'<small>'+esc(r.member)+'</small></div>'}).join('')+'</div>'+
+    q('kept','Passed down')+q('shaped','Who shaped them')+q('through','What households went through')+q('known','What we want to be known for')+
+    '<div class="caps">From the tree, by generation</div><div class="card">'+treeFacts()+'</div>')}
+function reviewHTML(){var l=(S.data.stories||[]).filter(function(x){return !x.shown});
+  return shell('Stories to look at',(l.length?'<p class="hint">Show a story and the whole family can read it, with the writer’s name under it. Hidden stories stay with you and the writer.</p><div class="card">'+l.map(function(x){return '<div class="mem"><p>'+esc(x.text)+'</p><div class="by"><span>About '+esc(x.about)+' · by '+esc(x.writer)+' · '+esc(x.added)+'</span><span class="grow"></span><button type="button" class="tiny p" data-a="stShow" data-id="'+esc(x.id)+'" data-v="1">Show</button><button type="button" class="tiny" data-a="stDel" data-id="'+esc(x.id)+'">Remove</button></div></div>'}).join('')+'</div>':'<div class="card empty"><p>Nothing waiting. New stories land here.</p></div>'))}
+function sibsHTML(){var B=S.sibs,p=by[B.who];if(!p)return '';var ps=[p.fp,p.mp].filter(Boolean).map(function(x){return x.n}).join(' and ');
+  return shell(first(p.n)+'’s brothers and sisters','<p class="hint">They get the same parents as '+esc(p.n)+': '+esc(ps)+'. Only names are needed.</p>'+B.rows.map(function(r,i){return '<div class="sibr"><input data-sib="'+i+'" data-f="name" value="'+esc(r.name||'')+'" placeholder="Name" autocomplete="off" autocapitalize="words"><input data-sib="'+i+'" data-f="born" value="'+esc(r.born||'')+'" placeholder="Year" inputmode="numeric"><select data-sib="'+i+'" data-f="gender"><option value="">Gender</option><option'+(r.gender==='Male'?' selected':'')+'>Male</option><option'+(r.gender==='Female'?' selected':'')+'>Female</option></select></div>'}).join('')+
+    '<button type="button" class="lnk" data-a="sibMore" style="margin:0 0 8px">Another row</button>'+(B.warn?'<div class="card warnc"><p>'+esc(B.warn)+'</p></div>':'')+'<p class="err" id="sibErr">'+esc(B.err||'')+'</p><button type="button" class="cta" data-a="sibSave">'+(B.warn?'Add them anyway':'Add to the family')+'</button>')}
 function sheetHTML(){
   var f=S.form;
+  if(S.sheet==='story'&&S.story)return storyHTML();
+  if(S.sheet==='about')return aboutHTML();
+  if(S.sheet==='patterns')return patternsHTML();
+  if(S.sheet==='review')return reviewHTML();
+  if(S.sheet==='sibs'&&S.sibs)return sibsHTML();
+  if(S.sheet==='link'&&S.link)return linkHTML();
+  if(S.sheet==='merge'&&S.merge)return mergeHTML();
+  if(S.sheet==='join'&&S.join)return joinHTML();
   if(S.sheet==='person'&&by[S.personN])return '<div class="shbg" data-a="close"></div><div class="sheet" role="dialog" aria-label="'+esc(S.personN)+'"><div class="grab"></div><div class="ttl"><h3 style="font-size:17px">'+esc(famOf(by[S.personN]))+'</h3><button type="button" class="ib" data-a="close" aria-label="Close">×</button></div>'+personBody(by[S.personN],false)+'</div>';
   if(S.sheet==='member'){var m=S.member||{},isNew=!m.name,self=m.name===me().name;
     return '<div class="shbg" data-a="close"></div><div class="sheet" role="dialog" aria-label="Family member"><div class="grab"></div><div class="ttl"><h3>'+(isNew?'Add a family member':esc(m.name))+'</h3><button type="button" class="ib" data-a="close" aria-label="Close">×</button></div>'+
     (isNew?'<label class="fl">Their name (what they type to sign in)<input id="mName" autocomplete="off" autocapitalize="words"></label>':'')+
     '<label class="fl">'+(isNew?'Their PIN (4 numbers)':'New PIN (leave empty to keep it)')+'<input id="mPin" type="password" inputmode="numeric" maxlength="4" autocomplete="new-password"></label>'+
-    (self?'<p class="hint">You are the owner.</p>':'<div class="fl">What can they do?<div class="seg2" role="group">'+[['Viewer','Can only look'],['Editor','Can add and change people']].map(function(r){return '<button type="button" data-a="mrole" data-v="'+r[0]+'" aria-pressed="'+((m.role||'Viewer')===r[0])+'">'+r[1]+'</button>'}).join('')+'</div></div>')+
+    (self?'<p class="hint">You are the owner.</p>':'<div class="fl">What can they do?<div class="seg2" role="group">'+[['Viewer','Look, and add their own family'],['Editor','Add and change anyone']].map(function(r){return '<button type="button" data-a="mrole" data-v="'+r[0]+'" aria-pressed="'+((m.role||'Viewer')===r[0])+'">'+r[1]+'</button>'}).join('')+'</div></div>')+
     '<label class="fl">Who are they on the tree?<select class="fsel" id="mPerson">'+opts(m.person||'','Not on the tree')+'</select></label>'+
+    (self?'':'<div class="fl">Family keeper?<small style="display:block;font-weight:600;margin:2px 0 0">A keeper decides which stories the family sees, and reads the private answers and family patterns.</small><div class="seg2" role="group">'+[['0','No'],['1','Yes, a keeper']].map(function(r){return '<button type="button" data-a="mkeep" data-v="'+r[0]+'" aria-pressed="'+((m.keeper?'1':'0')===r[0])+'">'+r[1]+'</button>'}).join('')+'</div></div>')+
     '<p class="err" id="mErr"></p><button type="button" class="cta" data-a="saveMember">'+(isNew?'Add '+'them':'Save')+'</button>'+
     (!isNew&&!self?'<button type="button" class="cta '+(m.active?'d':'s')+'" data-a="mActive">'+(m.active?'Stop '+esc(m.name)+' signing in':'Let '+esc(m.name)+' sign in again')+'</button>':'')+'</div>'}
   if(S.sheet==='book')return '<div class="shbg" data-a="close"></div><div class="sheet" role="dialog" aria-label="Family book"><div class="grab"></div><div class="ttl"><h3>Family book ready</h3><button type="button" class="ib" data-a="close" aria-label="Close">×</button></div><p class="hint">If it did not open by itself, tap below.</p><a class="cta" href="'+S.bookUrl+'" download="'+esc(S.bookName)+'" target="_blank" rel="noopener" style="text-decoration:none">Open the family book</a></div>';
@@ -629,7 +866,7 @@ function sheetHTML(){
   '<label class="fl">Father<input id="fFather" list="nmList" value="'+v('f')+'" placeholder="Pick or type a name" autocomplete="off"></label><p class="nw" id="nw-fFather"></p>'+
   '<label class="fl">Mother<input id="fMother" list="nmList" value="'+v('m')+'" placeholder="Pick or type a name" autocomplete="off"></label><p class="nw" id="nw-fMother"></p>'+
   '<label class="fl">Husband or wife<input id="fSpouse" list="nmList" value="'+v('s')+'" placeholder="Several? Separate with commas" autocomplete="off"></label><p class="nw" id="nw-fSpouse"></p>'+
-  '<label class="fl">Note<textarea id="fNote" rows="3">'+v('note')+'</textarea></label>'+
+  '<label class="fl">Their story: how they lived, what they were like<textarea id="fNote" rows="4">'+v('note')+'</textarea></label>'+
   '<p class="err" id="fErr"></p><button type="button" class="cta" data-a="save">Save to the family</button>'+
   (f.orig?'<button type="button" class="cta d" data-a="remove">Remove '+esc(f.orig)+'</button>':'')+'</div>';
 }
@@ -643,6 +880,24 @@ function openForm(mode,base){
 }
 function paintSheet(){$('#sheetWrap').innerHTML=sheetHTML()}
 function newNames(id){var el=document.getElementById(id);if(!el)return[];return list(el.value).filter(function(n){return !by[n]})}
+function doLink(spec){var L=S.link;busy(true,'Linking…');
+  call('linkPerson',S.token,spec).then(function(d){busy(false);setData(d);var on=spec.other||spec.newPerson.name,p=by[L.who];
+    toast(on+' is now '+(p?p.n:L.who)+'’s '+(p?lkWord(L,p):L.rel)+'.');afterLink(L.who)})
+  .catch(function(e){busy(false);var m=(e&&e.message)||String(e);
+    if(/^SLOT:/.test(m)){L.step='slot';L.msg=m.replace(/^SLOT:\s*/,'');L.spec=spec;paintSheet();return}
+    if(/^SIGN_IN:/.test(m)){fail(e);return}L.err=m;if(L.step!=='new')L.step='pick';paintSheet()})}
+function afterLink(who){var back=S.back;S.link=null;S.back=null;
+  if(S.join){S.sheet='join';render(true);paintSheet();return}
+  S.focus=who;if(innerWidth>=900){S.lap=who;S.sheet=null;paintSheet();render(true);return}
+  render(true);if(back==='person'){S.personN=who;S.sheet='person'}else S.sheet=null;paintSheet()}
+function lkSpec(extra){var L=S.link,o={who:L.who,rel:lkRel(L)};if(L.rel==='father'||L.rel==='mother')o.slot=L.rel;for(var k in extra)o[k]=extra[k];return o}
+function lkTry(spec){var L=S.link,m=ageMsg(L,spec);L.err='';if(m){L.step='confirm';L.msg=m;L.spec=spec;paintSheet();return}doLink(spec)}
+function readNew(pre){var g=function(id){var e=document.getElementById(id);return e?e.value.trim():''},gd=document.querySelector('.sheet [data-a=gd][aria-pressed=true]');
+  return{name:g(pre+'N').replace(/\s+/g,' '),gender:gd?gd.getAttribute('data-v'):'',born:g(pre+'B'),died:g(pre+'D')}}
+function storyBack(who){var back=S.back;S.back=null;if(innerWidth>=900){S.sheet=null;paintSheet();S.lap=who;S.focus=who;render(true);return}render(true);if(back==='person'&&by[who]){S.personN=who;S.sheet='person'}else S.sheet=null;paintSheet()}
+function readSibs(){[].slice.call(document.querySelectorAll('.sheet [data-sib]')).forEach(function(e){var r=S.sibs.rows[+e.getAttribute('data-sib')];if(r)r[e.getAttribute('data-f')]=e.value})}
+function openAbout(){S.form=null;S.ans=null;S.sheet='about';paintSheet();call('getMyAnswers',S.token).then(function(a){S.ans=a||{};if(S.sheet==='about')paintSheet()}).catch(function(e){S.sheet=null;paintSheet();fail(e)})}
+function joinOpen(){S.join={step:'find',q:''};S.form=null;S.sheet='join';paintSheet()}
 function savePersonForm(){
   var g=function(id){var e=document.getElementById(id);return e?e.value.trim():''};
   var gd=document.querySelector('.sheet [data-a=gd][aria-pressed=true]');
@@ -651,6 +906,7 @@ function savePersonForm(){
   if(rec.name.length<2){err.textContent='Type the full name.';return}
   var orig=S.form&&S.form.orig||'';
   if(by[rec.name]&&rec.name!==orig){err.textContent='“'+rec.name+'” is already in the family. Add Snr, Jnr or a middle name.';return}
+  if(!orig&&!S.form.simOk){var sm=similarTo(rec.name);if(sm.length){S.form.simOk=1;err.textContent='Close names already in the family: '+sm.map(function(x){return x.n}).join(', ')+'. If it is the same person, close this and use Add or link on their record. If it is someone else, tap Save again.';return}}
   var added=[rec.father,rec.mother].concat(list(rec.spouses)).filter(function(n){return n&&!by[n]&&n!==rec.name});
   run('savePerson',[S.token,rec,orig]).then(function(d){
     S.form=null;paintSheet();setData(d);S.focus=rec.name;S.lap=rec.name;reveal(rec.name);
@@ -688,14 +944,19 @@ function showLogin(msg){
   $('#app').hidden=true;$('#login').hidden=false;$('#lgLogo').innerHTML=LOGO;$('#lgErr').textContent=msg||'';
   call('getLoginInfo').then(function(i){
     $('#lgFam').textContent=i.familyName||'Family tree';$('#lgFoot').textContent='Build '+i.build;
-    S.setup=!!i.setup;$('#lgPin2W').hidden=!S.setup;
-    $('#lgH').textContent=S.setup?'Set up the family app':'Welcome';
-    $('#lgP').textContent=S.setup?'You are the first. Type your name and pick a 4-number PIN. You become the owner, and you add the rest of the family in More › Members.':'Type your name and your 4-number PIN.';
-    $('#lgBtn').textContent=S.setup?'Set up and sign in':'Sign in';
+    S.setup=!!i.setup;S.joinOn=!!i.joinOn&&!S.setup;$('#lgJoin').hidden=!S.joinOn;setLoginMode(false);if(msg)$('#lgErr').textContent=msg;
   }).catch(function(e){$('#lgErr').textContent=(e&&e.message)||String(e)});
 }
+function setLoginMode(j){S.joinMode=!!j;$('#lgCodeW').hidden=!j;$('#lgPin2W').hidden=!(j||S.setup);$('#lgErr').textContent='';
+  $('#lgH').textContent=j?'Join the family':S.setup?'Set up the family app':'Welcome';
+  $('#lgP').textContent=j?'Type the family code the owner gave you, then your name and a 4-number PIN you will remember. The owner lets you in, then you add yourself to the tree.':S.setup?'You are the first. Type your name and pick a 4-number PIN. You become the owner, and you add the rest of the family in More › Members.':'Type your name and your 4-number PIN.';
+  $('#lgBtn').textContent=j?'Ask to join':S.setup?'Set up and sign in':'Sign in';$('#lgJoin').textContent=j?'I already have a login':'New here? Join the family with a code'}
 function doLogin(){
   var n=$('#lgName').value.trim(),p=$('#lgPin').value.trim(),err=$('#lgErr');
+  if(S.joinMode){var code=$('#lgCode').value.trim();if(code.length<4){err.textContent='Type the family code from the owner.';return}
+    if(n.length<2){err.textContent='Type your name.';return}if(!/^\d{4}$/.test(p)){err.textContent='The PIN is 4 numbers.';return}if($('#lgPin2').value.trim()!==p){err.textContent='The two PINs are not the same.';return}
+    busy(true,'Sending…');call('joinRequest',code,n,p).then(function(r){busy(false);setLoginMode(false);$('#lgPin').value='';$('#lgPin2').value='';$('#lgCode').value='';
+      $('#lgP').textContent='Thanks, '+r.name+'. The owner has been told. Once they let you in, sign in here with your name and PIN.'}).catch(function(e){busy(false);err.textContent=(e&&e.message)||String(e)});return}
   if(n.length<2){err.textContent='Type your name.';return}
   if(!/^\d{4}$/.test(p)){err.textContent='The PIN is 4 numbers.';return}
   if(S.setup&&$('#lgPin2').value.trim()!==p){err.textContent='The two PINs are not the same.';return}
@@ -707,6 +968,7 @@ function signOutLocal(){S.token='';store('opus_token',null);store('opus_cache',n
 function load(){
   return call('getFamily',S.token).then(function(d){
     setData(d);$('#login').hidden=true;$('#app').hidden=false;openFromUrl();render();
+    if(!by[d.me.person]&&!S.join&&!S.sheet&&store('opus_jl')!==d.me.name&&(P.length||!canEdit()))joinOpen();
     if(!window.__IN_GAS&&S.tab==='more')loadPush();
   });
 }
@@ -757,10 +1019,76 @@ document.addEventListener('click',function(e){
     case 'pseg':S.pseg=el.getAttribute('data-v');S.famSel='';render();return;
     case 'fam':S.famSel=el.getAttribute('data-h')||'';render();$('#main').scrollTop=0;return;
     case 'allTodo':S.allTodo=1;render(true);return;
-    case 'close':S.form=null;S.sheet=null;paintSheet();return;
+    case 'close':if((S.sheet==='link'||S.sheet==='merge'||S.sheet==='story'||S.sheet==='sibs')&&(S.back==='person'||S.join)){S.sheet=S.join?'join':'person';S.back=null;S.link=null;S.merge=null;paintSheet();return}S.form=null;S.sheet=null;S.back=null;paintSheet();return;
+    case 'allLone':S.allLone=1;render(true);return;
+    case 'story':S.back=S.sheet==='person'?'person':null;S.story={about:el.getAttribute('data-n')||cur,text:''};S.form=null;S.sheet='story';paintSheet();setTimeout(function(){var e=$('#stText');if(e)e.focus()},50);return;
+    case 'stEdit':var se=(S.data.stories||[]).filter(function(x){return x.id===el.getAttribute('data-id')})[0];if(!se)return;S.back=S.sheet==='person'?'person':null;S.story={about:se.about,id:se.id,text:se.text};S.sheet='story';paintSheet();return;
+    case 'stSave':var stx=($('#stText').value||'').trim(),T=S.story;if(stx.length<3){$('#stErr').textContent='Write a few words first.';return}
+      (T.id?run('setStory',[S.token,T.id,{text:stx}]):run('addStory',[S.token,{about:T.about,text:stx}])).then(function(d){setData(d);toast(me().keeper?'Saved. The family can read it.':'Saved. It shows to the family once the keeper has looked at it.');var ab=T.about;S.story=null;storyBack(ab)}).catch(function(){});return;
+    case 'stShow':run('setStory',[S.token,el.getAttribute('data-id'),{shown:el.getAttribute('data-v')==='1'}]).then(function(d){setData(d);toast(el.getAttribute('data-v')==='1'?'The family can read it now.':'Hidden from the family.');render(true);paintSheet()}).catch(function(){});return;
+    case 'stDel':if(!el.dataset.armed){el.dataset.armed='1';el.classList.add('on');el.textContent='Sure?';return}
+      run('setStory',[S.token,el.getAttribute('data-id'),{remove:true}]).then(function(d){setData(d);toast('Story removed.');render(true);paintSheet()}).catch(function(){});return;
+    case 'review':S.form=null;S.back=null;S.sheet='review';paintSheet();return;
+    case 'about':openAbout();return;
+    case 'aClose':S.sheet=null;S.ans=null;paintSheet();return;
+    case 'chip':el.setAttribute('aria-pressed',String(el.getAttribute('aria-pressed')!=='true'));return;
+    case 'aSave':var pk=function(g){return [].slice.call(document.querySelectorAll('.sheet [data-a=chip][data-g='+g+'][aria-pressed=true]')).map(function(b){return b.getAttribute('data-v')})},gv=function(id){var e=document.getElementById(id);return e?e.value.trim():''};
+      var ans={enjoys:pk('enjoy').concat(list(gv('aOther'))),kept:gv('aKept'),shaped:gv('aShaped'),through:gv('aThrough'),known:gv('aKnown'),watch:pk('watch'),watchNote:gv('aWatchNote')};
+      run('saveAnswers',[S.token,ans]).then(function(){S.data.answered=true;S.sheet=null;S.ans=null;paintSheet();toast('Saved. Thank you.');render(true)}).catch(function(){});return;
+    case 'patterns':S.form=null;S.pat=null;S.sheet='patterns';paintSheet();call('getPatterns',S.token).then(function(r){S.pat=r||[];if(S.sheet==='patterns')paintSheet()}).catch(function(e){S.sheet=null;paintSheet();fail(e)});return;
+    case 'mkeep':el.parentNode.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(b===el))});return;
+    case 'sibs':S.back=S.sheet==='person'?'person':null;S.sibs={who:el.getAttribute('data-n')||cur,rows:[{},{},{}]};S.form=null;S.sheet='sibs';paintSheet();return;
+    case 'sibMore':readSibs();S.sibs.rows.push({});S.sibs.warn='';paintSheet();return;
+    case 'sibSave':readSibs();var SB=S.sibs,nl=SB.rows.filter(function(r){return(r.name||'').trim()});SB.err='';
+      if(!nl.length){SB.err='Type at least one name.';paintSheet();return}
+      var dup=nl.filter(function(r){return by[r.name.trim()]})[0];if(dup){SB.err='“'+dup.name.trim()+'” is already in the family. Link them on their record instead, or add a middle name.';SB.warn='';paintSheet();return}
+      if(!SB.warn){var close=[];nl.forEach(function(r){similarTo(r.name).forEach(function(x){close.push(r.name.trim()+' looks close to '+x.n)})});if(close.length){SB.warn=close.join('. ')+', who is already in the family. If that is the same person, close this and use Add or link on their record.';paintSheet();return}}
+      run('addSiblings',[S.token,SB.who,nl.map(function(r){return{name:r.name.trim(),born:(r.born||'').trim(),gender:r.gender||''}})],'Adding…').then(function(d){setData(d);toast('Added '+nl.length+(nl.length===1?' person':' people')+'.');var w=SB.who;S.sibs=null;storyBack(w)}).catch(function(){});return;
+    case 'sgYes':var sc=el.getAttribute('data-c'),sp2=by[el.getAttribute('data-p')];if(!by[sc]||!sp2)return;S.back=null;S.link={who:sc,rel:fem(sp2)?'mother':'father',q:'',step:'pick',np:{}};doLink(lkSpec({other:sp2.n}));return;
+    case 'sgNo':var nc=el.getAttribute('data-c'),np2=el.getAttribute('data-p');S.noSug=S.noSug||{};S.noSug[nk(nc)+'|'+nk(np2)]=1;render(true);call('dismissSuggest',S.token,nc,np2).then(function(l){S.data.noSuggest=l}).catch(function(){});return;
+    case 'sgLater':S.noSug=S.noSug||{};S.noSug[nk(el.getAttribute('data-c'))+'|'+nk(el.getAttribute('data-p'))]=1;render(true);return;
+    case 'lgJoin':setLoginMode(!S.joinMode);return;
+    case 'lk':S.back=S.sheet==='person'?'person':null;var lr=el.getAttribute('data-rel'),lw=by[el.getAttribute('data-n')];if(!lw)return;
+      S.link={who:lw.n,rel:lr,q:'',step:'pick',np:{gender:lr==='father'?'Male':lr==='mother'?'Female':lr==='spouse'?(fem(lw)?'Male':lw.g==='Male'?'Female':''):''}};S.form=null;S.sheet='link';paintSheet();return;
+    case 'lkstep':S.link.step=el.getAttribute('data-v');paintSheet();return;
+    case 'lknew':var L0=S.link;if(!L0.np.name&&L0.q)L0.np.name=L0.q.replace(/\b\w/g,function(c){return c.toUpperCase()});L0.step='new';L0.err='';paintSheet();setTimeout(function(){var e=$('#lkN');if(e&&!e.value)e.focus()},50);return;
+    case 'lkpick':lkTry(lkSpec({other:el.getAttribute('data-n')}));return;
+    case 'lkadd':var L1=S.link,np=readNew('lk');if(L1.rel==='father')np.gender='Male';if(L1.rel==='mother')np.gender='Female';L1.np=np;
+      if(np.name.length<2){L1.err='Type the full name.';paintSheet();return}
+      var ex=P.filter(function(c){return nk(c.n)===nk(np.name)})[0];
+      var sim=similarTo(np.name,lkValid(L1));if(ex&&sim.indexOf(ex)<0)sim.unshift(ex);
+      if(sim.length){L1.sim=sim;L1.step='similar';paintSheet();return}
+      lkTry(lkSpec({newPerson:np}));return;
+    case 'lkaddsure':if(by[S.link.np.name]){S.link.step='new';S.link.err='“'+S.link.np.name+'” is already in the family. Add Snr, Jnr or a middle name to tell them apart.';paintSheet();return}lkTry(lkSpec({newPerson:S.link.np}));return;
+    case 'lkgo':doLink(S.link.spec);return;
+    case 'lkreplace':var sp=S.link.spec;sp.replace=true;doLink(sp);return;
+    case 'unlink':if(!el.dataset.armed){el.dataset.armed='1';el.classList.add('on');el.textContent='Unlink';return}
+      var uw=el.getAttribute('data-w');run('unlinkPerson',[S.token,uw,el.getAttribute('data-rel'),el.getAttribute('data-o')],'Unlinking…').then(function(d){setData(d);toast('Link taken away. Both people stay in the family.');render(true);if(S.sheet==='person')paintSheet()}).catch(function(){});return;
+    case 'merge':S.back=S.sheet==='person'?'person':null;S.merge={a:el.getAttribute('data-n')||cur,q:''};S.form=null;S.sheet='merge';paintSheet();return;
+    case 'mgpick':var ma=by[S.merge.a],mb=by[el.getAttribute('data-n')];if(!ma||!mb)return;var k1=mgScore(mb)>mgScore(ma)?mb:ma;S.merge.keep=k1.n;S.merge.drop=(k1===ma?mb:ma).n;paintSheet();return;
+    case 'mgswap':var t0=S.merge.keep;S.merge.keep=S.merge.drop;S.merge.drop=t0;paintSheet();return;
+    case 'mgback':S.merge.keep=S.merge.drop=null;paintSheet();return;
+    case 'mgo':var mk=S.merge.keep,md=S.merge.drop;run('mergePeople',[S.token,mk,md],'Joining them…').then(function(d){S.merge=null;S.back=null;setData(d);S.focus=mk;S.lap=mk;toast(md+' is now part of '+mk+'’s record.');if(innerWidth>=900){S.sheet=null;paintSheet();render()}else{render(true);S.personN=mk;S.sheet='person';paintSheet()}}).catch(function(){});return;
+    case 'joinGo':joinOpen();return;
+    case 'jstep':S.join.step=el.getAttribute('data-v');S.join.sim=null;S.join.err='';paintSheet();return;
+    case 'jlater':store('opus_jl',me().name);S.join=null;S.sheet=null;paintSheet();render(true);return;
+    case 'jme':var jn=el.getAttribute('data-n');run('claimPerson',[S.token,jn]).then(function(){return run('getFamily',[S.token],'Loading…')}).then(function(d){setData(d);S.focus=jn;S.lap=jn;S.join.step='parents';S.join.sim=null;render(true);paintSheet();toast('Welcome, '+jn+'. You are on the tree.')}).catch(function(){});return;
+    case 'jadd':var J1=S.join,jp=readNew('j');J1.np=jp;if(jp.name.length<2){J1.err='Type your full name.';paintSheet();return}
+      var cl=(S.data.claimed||[]).map(nk),jpool=P.filter(function(c){return cl.indexOf(nk(c.n))<0}),js=similarTo(jp.name,jpool),jx=jpool.filter(function(c){return nk(c.n)===nk(jp.name)})[0];if(jx&&js.indexOf(jx)<0)js.unshift(jx);
+      if(js.length){J1.sim=js;paintSheet();return}
+    /* falls through */
+    case 'jaddsure':var jnp=S.join.np;if(by[jnp.name]){S.join.sim=null;S.join.err='“'+jnp.name+'” is already in the family. Add a middle name or Jnr to tell you apart.';paintSheet();return}
+      run('addMe',[S.token,jnp],'Adding you…').then(function(d){setData(d);S.focus=jnp.name;S.lap=jnp.name;S.join.step='parents';S.join.sim=null;render(true);paintSheet()}).catch(function(){});return;
+    case 'jdone':S.join=null;S.sheet=null;paintSheet();var mp0=me().person;if(by[mp0]){S.focus=mp0;S.lap=mp0;S.tab='tree';S.mode=innerWidth>=900?'whole':'one';reveal(mp0)}render();$('#main').scrollTop=0;if(!S.data.answered)openAbout();return;
+    case 'rootAuto':run('saveSettings',[S.token,{root:''}]).then(function(d){S.fold={};S.open={};setData(d);toast('The tree now starts from '+rootName()+', the oldest ancestor.');render()}).catch(function(){});return;
+    case 'saveJc':var jc=($('#jcIn')||{}).value||'';jc=jc.trim();if(jc&&jc.length<4){toast('Make the join code at least 4 letters or numbers.');return}
+      run('saveSettings',[S.token,{joinCode:jc}]).then(function(d){setData(d);toast(jc?'Join code saved. Share it only with family.':'Joining by code is off.');render(true)}).catch(function(){});return;
+    case 'mApprove':var an=el.getAttribute('data-n');run('saveMember',[S.token,{name:an,approve:true}]).then(function(list){S.data.members=list;toast(an+' can sign in now.');render(true)}).catch(function(){});return;
+    case 'mDecline':if(!el.dataset.armed){el.dataset.armed='1';el.classList.add('on');el.textContent='Sure?';return}
+      var dn=el.getAttribute('data-n');run('saveMember',[S.token,{name:dn,decline:true}]).then(function(list){S.data.members=list;toast(dn+' was not let in.');render(true)}).catch(function(){});return;
     case 'gd':case 'mrole':el.parentNode.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(b===el))});return;
     case 'add':if(canEdit())openForm('add');return;
-    case 'edit':case 'child':case 'spouse':if(canEdit())openForm(a,inSide?S.lap:cur);return;
+    case 'edit':var eb=inSide?S.lap:cur;if(canEdit()||me().person===eb)openForm('edit',eb);return;
     case 'save':savePersonForm();return;
     case 'remove':var o=S.form.orig;if(!el.dataset.armed){el.dataset.armed='1';el.textContent='Tap again to remove '+o;return}
       run('deletePerson',[S.token,o],'Removing…').then(function(d){S.form=null;paintSheet();setData(d);toast(o+' was removed.');render()}).catch(function(){});return;
@@ -803,12 +1131,15 @@ function saveMemberForm(){
   if(name.length<2){err.textContent='Type their name.';return}
   if(isNew&&!/^\d{4}$/.test(pin)){err.textContent='Give them a 4-number PIN.';return}
   if(pin&&!/^\d{4}$/.test(pin)){err.textContent='The PIN is 4 numbers.';return}
-  var p={name:name,role:role,person:$('#mPerson').value};if(pin)p.pin=pin;
+  var p={name:name,role:role,person:$('#mPerson').value};if(pin)p.pin=pin;var kb=document.querySelector('.sheet [data-a=mkeep][aria-pressed=true]');if(kb)p.keeper=kb.getAttribute('data-v')==='1';
   run('saveMember',[S.token,p]).then(function(list){S.data.members=list;S.sheet=null;paintSheet();toast(isNew?name+' can now sign in with their PIN.':'Saved.');render(true)}).catch(function(){});
 }
 document.addEventListener('input',function(e){
   var t=e.target;
   if(t.id==='pq'){S.q=t.value;$('#plist').innerHTML=plist(S.q.toLowerCase());return}
+  if(t.id==='lkq'&&S.link){S.link.q=t.value;$('#lklist').innerHTML=lkRows(S.link);return}
+  if(t.id==='mgq'&&S.merge){S.merge.q=t.value;$('#mglist').innerHTML=mgRows(S.merge);return}
+  if(t.id==='jq'&&S.join){S.join.q=t.value;$('#jlist').innerHTML=joinRows(S.join);return}
   if(t.id==='fFather'||t.id==='fMother'||t.id==='fSpouse'){var nn=newNames(t.id);document.getElementById('nw-'+t.id).textContent=nn.length?'New in the family: '+nn.join(', ')+'. Saving adds them to People as their own row, so they show on the tree, in search and in downloads.':''}
 });
 document.addEventListener('change',function(e){
@@ -816,13 +1147,13 @@ document.addEventListener('change',function(e){
   if(t.id==='ra'){S.ra=t.value;render(true)}
   if(t.id==='rb'){S.rb=t.value;render(true)}
   if(t.id==='meSel'){var v=t.value;run('setMyPerson',[S.token,v]).then(function(p){S.data.me.person=p;toast(p?'Relations now show from '+p+'.':'Saved.');render(true)}).catch(function(){})}
-  if(t.id==='rootSel'){run('saveSettings',[S.token,{root:t.value}]).then(function(d){S.fold={};S.open={};setData(d);toast('The tree now starts from '+t.value+'.');render(true)}).catch(function(){})}
+  if(t.id==='rootSel'){run('saveSettings',[S.token,{root:t.value}]).then(function(d){S.fold={};S.open={};setData(d);toast(t.value?'The tree now starts from '+t.value+'.':'The tree now starts from the oldest ancestor, '+rootName()+'.');render(true)}).catch(function(){})}
   if(t.id==='bdSel'){run('saveSettings',[S.token,{birthDates:t.value}]).then(function(d){setData(d);toast('Saved.');render(true)}).catch(function(){})}
   if(t.id==='hourSel'){run('saveSettings',[S.token,{alertHour:+t.value}]).then(function(d){setData(d);toast('Birthday alerts now go out at that time.');render(true)}).catch(function(){})}
   if(t.id==='famPick'&&by[t.value]){S.focus=t.value;S.lap=t.value;render();$('#main').scrollTop=0}
   if(t.id==='lq'&&by[t.value]){S.lap=t.value;S.focus=t.value;reveal(t.value);render()}
 });
-document.addEventListener('keydown',function(e){if(e.key==='Enter'&&!$('#login').hidden&&(e.target.id==='lgPin'||e.target.id==='lgPin2'||e.target.id==='lgName'))doLogin();if(e.key==='Escape'&&(S.form||S.sheet)){S.form=null;S.sheet=null;paintSheet()}});
+document.addEventListener('keydown',function(e){if(e.key==='Enter'&&!$('#login').hidden&&(e.target.id==='lgPin'||e.target.id==='lgPin2'||e.target.id==='lgName'||e.target.id==='lgCode'))doLogin();if(e.key==='Escape'&&(S.form||S.sheet)){S.form=null;S.sheet=null;paintSheet()}});
 var rz;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){render(true)},150)});
 if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',function(e){if(e.data&&e.data.type==='opus-go'){try{var p=new URL(e.data.url).searchParams.get('p');if(p&&by[p]){S.focus=p;S.lap=p;S.tab='tree';S.mode=innerWidth>=900?'whole':'one';reveal(p);render()}}catch(x){}}});
 
