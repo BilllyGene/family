@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#23262F" id="tc">
 <script>
 /* OPUS FAMILY · one file for Apps Script (file "Index") and GitHub (index.html). Keep both the same. */
-var OPUS_BUILD = 'OPUS FAMILY 2026-12-22 SOFT MORNING';
+var OPUS_BUILD = 'OPUS FAMILY 2026-12-23 PRINT';
 window.__IN_GAS = /\.googleusercontent\.com$/.test(location.hostname);
 </script>
 <link rel="manifest" href="manifest.webmanifest">
@@ -599,7 +599,7 @@ function vTree(){
   if(S.mode==='list')return h+'<p class="hint">'+esc(mainFam())+', from '+esc(rootName())+'. Each coloured line is one generation. ▸ opens a branch.</p>'+listView();
   var sel=lap?S.lap:S.focus;
   h+='<div class="chips">'+(lap?'<label class="srch" style="margin:0;min-width:220px;flex:1">'+ic('search',17)+'<input id="lq" list="nmList" placeholder="Find someone on the tree" autocomplete="off"></label>':'')+
-    '<button type="button" data-a="zout" aria-label="Smaller">−</button><button type="button" data-a="zfit">Fit</button><button type="button" data-a="zin" aria-label="Bigger">+</button><button type="button" data-a="openall">Open all sections</button></div>';
+    '<button type="button" data-a="zout" aria-label="Smaller">−</button><button type="button" data-a="zfit">Fit</button><button type="button" data-a="zin" aria-label="Bigger">+</button><button type="button" data-a="openall">Open all sections</button><button type="button" data-a="printTree" data-h="">Print</button></div>';
   return h+'<div class="box" id="tbox">'+tree(sel,S.zoom||.8).svg+'</div>'+(lap?'':'<p class="hint" style="margin-top:8px">Drag to move around. Tap a card for that person. A dashed tag opens a section. Two rings mean a marriage someone recorded.</p>');
 }
 function mini(p,main){return '<button type="button" class="pp'+(isBlood(p)||main?'':' j')+'" data-one="'+esc(p.n)+'">'+avat(p,main)+'<b>'+esc(p.n)+youTag(p)+'</b><small>'+esc(years(p)||'no dates yet')+'</small></button>'}
@@ -659,7 +659,7 @@ function famPage(hd){
    (ed?'<label class="fl">Section name<input id="famIn" data-h="'+esc(hd.n)+'" value="'+esc(f.name)+'" autocomplete="off"></label><label class="fl">History<textarea id="famNote" data-h="'+esc(hd.n)+'" rows="3" placeholder="Where they come from, the family house, a story">'+esc(info.note||'')+'</textarea></label><button type="button" class="cta s" data-a="saveFam" data-h="'+esc(hd.n)+'">Save the section name and history</button>'+(FAM[hd.n]&&hd.fp?'<button type="button" class="lnk" data-a="dropSec" data-h="'+esc(hd.n)+'">Join it back to '+esc(famOf(hd.fp))+'</button>':'')
        :'<h4 style="margin:0 0 6px;font-size:20px">'+esc(f.name)+'</h4>'+(info.note?'<p class="pn" style="margin:0 0 6px">'+esc(info.note)+'</p>':''))+
    '<div class="fx"><div><small>Started by</small><b>'+esc(hd.n)+'</b></div><div><small>People</small><b>'+f.l.length+'</b></div><div><small>Married in</small><b>'+win.length+'</b></div></div></div>'+
-   '<button type="button" class="cta" data-a="famtree" data-h="'+esc(hd.n)+'">'+ic('tree',18)+'See this section’s tree</button>'+
+   '<button type="button" class="cta" data-a="famtree" data-h="'+esc(hd.n)+'">'+ic('tree',18)+'See this section’s tree</button><button type="button" class="cta s" data-a="printTree" data-h="'+esc(hd.n)+'">Print this section’s tree</button>'+
    '<div class="caps">In this section</div><div class="card">'+f.l.map(function(p){return prow(p)}).join('')+'</div>';
 }
 function opts(sel,blank){return(blank?'<option value="">'+blank+'</option>':'')+P.slice().sort(function(a,b){return a.n.localeCompare(b.n)}).map(function(p){return '<option'+(p.n===sel?' selected':'')+'>'+esc(p.n)+'</option>'}).join('')}
@@ -694,7 +694,7 @@ function vMore(){
       '<button type="button" class="row" data-a="member" data-n=""><span class="mi">+</span><span class="t"><b>Add a family member</b><small>Give them a name and PIN, and say what they can do</small></span></button></div>'}
   h+='</div><div>';
   h+='<div class="caps">Birthday alerts</div><div class="card">'+alertsBlock()+'</div>';
-  h+='<div class="caps">Download</div><div class="card"><button type="button" class="row" data-a="book"><span class="mi">PDF</span><span class="t"><b>Family book</b><small>Every section and everyone’s record</small></span><span class="chev">›</span></button><button type="button" class="row" data-a="excel"><span class="mi">XLS</span><span class="t"><b>Excel copy</b><small>People, sections and recorded marriages</small></span><span class="chev">›</span></button>'+
+  h+='<div class="caps">Print and download</div><div class="card"><button type="button" class="row" data-a="printTree" data-h=""><span class="mi">'+ic('tree',18)+'</span><span class="t"><b>Family tree to print</b><small>The whole family or one section, as a PDF</small></span><span class="chev">›</span></button><button type="button" class="row" data-a="book"><span class="mi">PDF</span><span class="t"><b>Family book</b><small>Every section and everyone’s record</small></span><span class="chev">›</span></button><button type="button" class="row" data-a="excel"><span class="mi">XLS</span><span class="t"><b>Excel copy</b><small>People, sections and recorded marriages</small></span><span class="chev">›</span></button>'+
     (isOwner()&&d.sheetUrl?'<a class="row" href="'+esc(d.sheetUrl)+'" target="_blank" rel="noopener" style="text-decoration:none"><span class="mi">⊞</span><span class="t"><b>Open the Google Sheet</b><small>People, Families, Members and Config tabs</small></span><span class="chev">›</span></a>':'')+'</div>';
   var th=store('opus_theme')||'device';
   h+='<div class="caps">Look</div><div class="card"><div class="seg2" role="group" style="margin:0">'+[['device','Like the phone'],['dark','Night'],['light','Day']].map(function(t){return '<button type="button" data-a="theme" data-v="'+t[0]+'" aria-pressed="'+(th===t[0])+'">'+t[1]+'</button>'}).join('')+'</div></div>';
@@ -876,6 +876,8 @@ function sheetHTML(){
     (self?'':'<div class="fl">Family keeper?<small style="display:block;font-weight:600;margin:2px 0 0">A keeper decides which stories the family sees, and reads the private answers and family patterns.</small><div class="seg2" role="group">'+[['0','No'],['1','Yes, a keeper']].map(function(r){return '<button type="button" data-a="mkeep" data-v="'+r[0]+'" aria-pressed="'+((m.keeper?'1':'0')===r[0])+'">'+r[1]+'</button>'}).join('')+'</div></div>')+
     '<p class="err" id="mErr"></p><button type="button" class="cta" data-a="saveMember">'+(isNew?'Add '+'them':'Save')+'</button>'+
     (!isNew&&!self?'<button type="button" class="cta '+(m.active?'d':'s')+'" data-a="mActive">'+(m.active?'Stop '+esc(m.name)+' signing in':'Let '+esc(m.name)+' sign in again')+'</button>':'')+'</div>'}
+  if(S.sheet==='print')return printSheet();
+  if(S.sheet==='pdf'&&S.pdf)return treeReady();
   if(S.sheet==='book')return '<div class="shbg" data-a="close"></div><div class="sheet" role="dialog" aria-label="Family book"><div class="grab"></div><div class="ttl"><h3>Family book ready</h3><button type="button" class="ib" data-a="close" aria-label="Close">×</button></div><p class="hint">If it did not open by itself, tap below.</p><a class="cta" href="'+S.bookUrl+'" download="'+esc(S.bookName)+'" target="_blank" rel="noopener" style="text-decoration:none">Open the family book</a></div>';
   if(!f)return '';
   var v=function(k){return esc(f[k]||'')};
@@ -1019,6 +1021,153 @@ function familyBook(){
   }).catch(function(){});
 }
 
+/* =====================================================================
+   PDF KIT · 23 Dec 2026 · the same block sits in the shop app and in Opus.
+   Draws each page as a picture made of real text and shapes, then pdfmake turns
+   the pages into one PDF on this phone. Nothing is loaded until a PDF is asked for.
+   ===================================================================== */
+var PK=(function(){
+  var LIB='https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.10/pdfmake.min.js',CDN='https://cdn.jsdelivr.net/npm/',NS='@expo-google-fonts/noto-';
+  var FONTS={Lora:['lora',400,700,1],Jak:['plus-jakarta-sans',500,800,0],LoraX:[NS+'serif@0.4.2/400Regular/NotoSerif_400Regular.ttf',NS+'serif@0.4.2/700Bold/NotoSerif_700Bold.ttf'],JakX:[NS+'sans@0.4.2/500Medium/NotoSans_500Medium.ttf',NS+'sans@0.4.2/800ExtraBold/NotoSans_800ExtraBold.ttf']},vfs={},defs={};
+  function script(){return window.pdfMake?Promise.resolve():new Promise(function(ok,no){var s=document.createElement('script');s.src=LIB;s.onload=ok;s.onerror=function(){no(new Error('Could not load the PDF helper. Check your signal and try again.'))};document.head.appendChild(s)})}
+  function file(path){var n=path.split('/').pop();if(vfs[n])return Promise.resolve(n);
+    return fetch(CDN+path).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).then(function(b){var u=new Uint8Array(b),s='';for(var i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));vfs[n]=btoa(s);return n}).catch(function(){throw new Error('Could not load the PDF letters. Check your signal and try again.')})}
+  function font(k){if(defs[k])return Promise.resolve();var f=FONTS[k],own=/X$/.test(k),src=function(w,st){return '@fontsource/'+f[0]+'@5.3.1/files/'+f[0]+'-latin-'+w+'-'+st+'.woff'};
+    return Promise.all((own?[f[0],f[1]]:[src(f[1],'normal'),src(f[2],'normal')].concat(f[3]?[src(f[1],'italic')]:[])).map(file)).then(function(a){defs[k]={normal:a[0],bold:a[1],italics:a[2]||a[0],bolditalics:a[1]}})}
+  var LAT=/[^\u0020-\u007E\u00A0-\u00FF\u0131\u0152\u0153\u02C6\u02DA\u02DC\u2013\u2014\u2018-\u201A\u201C-\u201E\u2022\u2026\u2212]/;
+  function clean(t){return String(t==null?'':t).normalize('NFC').replace(/[\u0300-\u036f\u200b-\u200f\ufe0f]/g,'').replace(/[^\u0020-\u024F\u0250-\u02AF\u1E00-\u1EFF\u2010-\u2026\u20AD-\u20C0\u2212]/g,'')}
+  function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+  /* text: o.f font, o.b bold, o.i italic, o.a start|middle|end. A line with letters the main font lacks (ɔ, ɛ, ŋ) is written in the backup font. */
+  function T(x,y,t,s,c,o){o=o||{};var h=clean(t),f=(o.f||'Jak')+(LAT.test(h)?'X':'');
+    return '<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" font-family="'+f+'" font-size="'+s+'" fill="'+c+'"'+(o.b?' font-weight="bold"':'')+(o.i?' font-style="italic"':'')+' text-anchor="'+(o.a||'start')+'">'+esc(h)+'</text>'}
+  function R(x,y,w,h,f,r,ex){return '<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+Math.max(0,w).toFixed(1)+'" height="'+Math.max(0,h).toFixed(1)+'" rx="'+(r||0)+'" fill="'+f+'" '+(ex||'')+'/>'}
+  function L(a,b,c,d,s,w){return '<line x1="'+a.toFixed(1)+'" y1="'+b.toFixed(1)+'" x2="'+c.toFixed(1)+'" y2="'+d.toFixed(1)+'" stroke="'+s+'" stroke-width="'+(w||1)+'"/>'}
+  function wrap(t,n){var o=[''];clean(t).split(/\s+/).forEach(function(w){while(w.length>n){if(o[o.length-1])o.push('');o[o.length-1]=w.slice(0,n-1)+'-';w=w.slice(n-1);o.push('')}var l=o[o.length-1];if(l&&(l+' '+w).length>n)o.push(w);else o[o.length-1]=(l?l+' ':'')+w});return o.filter(Boolean)}
+  function para(x,y,t,n,s,c,o,lh){return wrap(t,n).map(function(l,i){return T(x,y+i*s*(lh||1.45),l,s,c,o)}).join('')}
+  function clip(t,n){t=clean(t);return t.length>n?t.slice(0,n-1).trim()+'…':t}
+  function kente(x,y,w,h){var g=R(x,y,w,h,'#E8A80C');for(var k=x;k<x+w-1;k+=30)[[12,6,'#1E7A44'],[22,3,'#B0281E'],[26,3,'#1A1A1A']].forEach(function(m){var s=Math.min(m[1],x+w-k-m[0]);if(s>0)g+=R(k+m[0],y,s,h,m[2])});return g}
+  /* pages: [{w,h,g}] all the same size → a PDF blob */
+  function make(pages,title){
+    var all=pages.map(function(p){return p.g}).join(''),need=Object.keys(FONTS).filter(function(k){return all.indexOf('font-family="'+k+'"')>=0});if(need.indexOf('Jak')<0)need.push('Jak');
+    return script().then(function(){return Promise.all(need.map(font))}).then(function(){
+      var c=[];pages.forEach(function(p,i){c.push({svg:'<svg xmlns="http://www.w3.org/2000/svg" width="'+p.w+'" height="'+p.h+'" viewBox="0 0 '+p.w+' '+p.h+'">'+p.g+'</svg>',width:p.w,absolutePosition:{x:0,y:0}});c.push(i<pages.length-1?{text:'',pageBreak:'after'}:{text:''})});
+      return new Promise(function(ok,no){try{window.pdfMake.createPdf({pageSize:{width:pages[0].w,height:pages[0].h},pageMargins:0,info:{title:title},defaultStyle:{font:'Jak'},content:c},null,defs,vfs).getBlob(ok)}catch(e){no(e)}})})}
+  /* what the "ready" card needs: a link, a name, and whether this phone has a share menu */
+  function ready(blob,name){var f=null;try{f=new File([blob],name,{type:'application/pdf'})}catch(e){}
+    var share=false;try{share=!!(f&&navigator.canShare&&navigator.canShare({files:[f]})&&/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent+(navigator.maxTouchPoints>1?' iPad':'')))}catch(e){}
+    return {url:URL.createObjectURL(blob),name:name,file:f,share:share}}
+  function print(r){if(r.share){navigator.share({files:[r.file],title:r.name}).catch(function(e){if(!e||e.name!=='AbortError')window.open(r.url,'_blank')});return}
+    var i=document.getElementById('pkPrint');if(i)i.remove();i=document.createElement('iframe');i.id='pkPrint';i.style.cssText='position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0';
+    i.onload=function(){try{i.contentWindow.focus();i.contentWindow.print()}catch(e){window.open(r.url,'_blank')}};i.src=r.url;document.body.appendChild(i)}
+  function safe(n){return clean(n).replace(/[^\w .\-\u00C0-\u02AF]/g,'').replace(/\s+/g,' ').trim()}
+  return {T:T,R:R,L:L,wrap:wrap,para:para,clip:clip,kente:kente,make:make,ready:ready,print:print,safe:safe};
+})();
+/* ---------- the family tree on paper, in two designs (Heritage, and Left to right) ---------- */
+var PAPERS={A4:[842,595],A3:[1191,842],A2:[1684,1191],A1:[2384,1684]};
+/* Who goes where. head = null: everyone. Otherwise one section, starting from the person who began it. */
+function treeData(head){
+  var at={},trees=[],lonely=[],tr=0;
+  function unit(p){at[p.n]=tr;var u={p:p,ms:[],ks:[],more:{}};
+    PT(p).forEach(function(m){var again=at[m.n]!=null;if(!again)at[m.n]=tr;u.ms.push({p:m,wed:wed(p,m),again:again?at[m.n]:null})});
+    function kid(c,i,who){if(head&&famHead(c)!==head){var f=famOf(c);u.more[f]=(u.more[f]||0)+1;return}
+      if(at[c.n]!=null){if(at[c.n]!==tr)u.ks.push({ref:at[c.n],p:c,ms:[],ks:[],more:{},i:i,who:who});return}var k=unit(c);k.i=i;k.who=who;u.ks.push(k)}
+    var ms=u.ms.map(function(m){return m.p}),ks=K(p).slice();
+    ms.concat([null]).forEach(function(m,i){ks.forEach(function(c){if(other(c,p)===m)kid(c,m?i:-1,m)})});
+    u.ms.forEach(function(m,i){if(m.again==null)K(m.p).forEach(function(c){if(c.fp!==p&&c.mp!==p&&!(head&&famHead(c)!==head))kid(c,'m'+i,m.p)})});
+    var pos=function(k){return k.i===-1?0:String(k.i)[0]==='m'?+k.i.slice(1)*2+2:k.i*2+1};u.ks=u.ks.map(function(k,i){return[pos(k),i,k]}).sort(function(a,b){return a[0]-b[0]||a[1]-b[1]}).map(function(x){return x[2]});
+    return u}
+  function go(p){trees.push({root:unit(p),p:p});tr++}
+  if(head){go(head);return{trees:trees,lonely:[]}}
+  var r=by[rootName()];if(r)go(r);
+  var left=function(){return P.filter(function(p){return at[p.n]==null&&!(lone(p)&&!SP(p).length)}).sort(function(a,b){return GL[a.n]-GL[b.n]||(fem(a)?1:0)-(fem(b)?1:0)||byYr(a,b)})},l;
+  while((l=left()).length){var x=l.filter(function(p){return !(p.fp&&at[p.fp.n]==null)&&!(p.mp&&at[p.mp.n]==null)})[0]||l[0];go(x)}
+  lonely=P.filter(function(p){return at[p.n]==null}).sort(byYr);
+  return{trees:trees,lonely:lonely}}
+function treeCount(u,s){s=s||{};s[u.p.n]=1;u.ms.forEach(function(m){s[m.p.n]=1});u.ks.forEach(function(k){treeCount(k,s)});return s}
+function treeDepth(u){return 1+Math.max.apply(null,[0].concat(u.ks.map(treeDepth)))}
+function moreText(u){return Object.keys(u.more).map(function(f){return '+ '+u.more[f]+(u.more[f]===1?' child':' children')+' in '+f})}
+/* Heritage: top to bottom, each person in a frame. Returns the drawing and its natural size. */
+function drawHeritage(root,pageOf,stack,vgap){
+  var bw=106,cg=20,gap=14,I='#3B1D14',G='#A8772A',f='Lora',bx=[],g='',rows=1;
+  function lines(p,ex){return{n:PK.wrap(p.n,17),e:[years(p)].concat(ex||[]).filter(Boolean)}}
+  function size(l){return l.n.length*11.6+l.e.reduce(function(a,e){return a+PK.wrap(e,24).length*9.6},0)+16}
+  /* a wide family: children with no family of their own yet stand under each other, not side by side */
+  var deep=1;function pile(u){return stack&&u.ks.length>1&&u.ks.every(function(k){return !k.ks.length&&!k.ms.length&&k.i===u.ks[0].i})}
+  function wd(u){return Math.max((1+u.ms.length)*bw+u.ms.length*cg,pile(u)?bw+26:u.ks.reduce(function(a,k){return a+wd(k)},0)+Math.max(0,u.ks.length-1)*gap)}
+  function put(p,x,d,married,ex,j){var l=lines(p,ex);deep=Math.max(deep,d+1);bx.push({x:x,d:d,m:married,l:l,j:j||0});rows=Math.max(rows,size(l))}
+  var lk=[],piles=[];
+  function go(u,x,d){var w=wd(u),n=1+u.ms.length,uw=n*bw+(n-1)*cg,x0=x+(w-uw)/2;
+    put(u.p,x0,d,false,u.ref!=null?['see page '+pageOf(u.ref)]:moreText(u));
+    u.ms.forEach(function(m,i){put(m.p,x0+(i+1)*(bw+cg),d,true,m.again!=null?['see page '+pageOf(m.again)]:[]);lk.push({c:1,d:d,a:x0+bw+i*(bw+cg),b:x0+(i+1)*(bw+cg),w:m.wed})});
+    var kw=u.ks.reduce(function(a,k){return a+wd(k)},0)+Math.max(0,u.ks.length-1)*gap,cx=x+(w-kw)/2,seen=[];
+    if(pile(u)){var pi=u.ks[0].i,pf=pi===-1?x0+bw/2:String(pi)[0]==='m'?x0+(+pi.slice(1)+1)*(bw+cg)+bw/2:x0+(pi+1)*(bw+cg)-cg/2,px=pf-bw/2;u.ks.forEach(function(k,j){put(k.p,px,d+1,false,k.ref!=null?['see page '+pageOf(k.ref)]:moreText(k),j)});piles.push({d:d,x:pf,l:px-10,n:u.ks.length,mid:typeof pi==='number'&&pi>=0});return x0+bw/2}
+    u.ks.forEach(function(k){var key=String(k.i);if(seen.indexOf(key)<0)seen.push(key);var alone=k.i===-1,mt=key[0]==='m',from=alone?x0+bw/2:mt?x0+(+key.slice(1)+1)*(bw+cg)+bw/2:x0+(k.i+1)*(bw+cg)-cg/2,to=go(k,cx,d+1);lk.push({d:d,a:from,b:to,mid:!alone&&!mt,s:seen.indexOf(key)});cx+=wd(k)+gap});return x0+bw/2}
+  go(root,0,0);var D=treeDepth(root),bh=Math.ceil(rows),vg=vgap||44,row=bh+vg,sg=8,end=0;
+  piles.forEach(function(q){var y0=q.mid?q.d*row+bh/2:q.d*row+bh,m=q.d*row+bh+vg/2,last=(q.d+1)*row+(q.n-1)*(bh+sg)+bh/2;g+='<path d="M'+q.x.toFixed(1)+' '+y0.toFixed(1)+' V'+m.toFixed(1)+' H'+q.l.toFixed(1)+' V'+last.toFixed(1)+'" fill="none" stroke="'+G+'" stroke-width="1.3"/>';for(var j=0;j<q.n;j++){var yy=(q.d+1)*row+j*(bh+sg)+bh/2;g+=PK.L(q.l,yy,q.l+10,yy,G,1.3)}});
+  lk.forEach(function(l){var y=l.d*row+bh/2;if(l.c){g+=PK.L(l.a,y,l.b,y,G,1.3);if(l.w){var m=(l.a+l.b)/2;g+='<circle cx="'+(m-2.8)+'" cy="'+y+'" r="4.2" fill="#FBF4E4" stroke="#8C2F1D" stroke-width="1.3"/><circle cx="'+(m+2.8)+'" cy="'+y+'" r="4.2" fill="none" stroke="#8C2F1D" stroke-width="1.3"/>'}return}
+    var s=l.mid?y+(0):l.d*row+bh,md=l.d*row+bh+vg/2+(l.s%4)*5-5;g='<path d="M'+l.a.toFixed(1)+' '+s.toFixed(1)+' V'+md.toFixed(1)+' H'+l.b.toFixed(1)+' V'+((l.d+1)*row).toFixed(1)+'" fill="none" stroke="'+G+'" stroke-width="1.3"/>'+g});
+  bx.forEach(function(b){var y=b.d*row+b.j*(bh+sg),t=y+(bh-size(b.l))/2+17;g+=PK.R(b.x,y,bw,bh,b.m?'#FFFBF1':'#F4E4C1',2,'stroke="'+G+'" stroke-width="1"')+PK.R(b.x+2.5,y+2.5,bw-5,bh-5,'none',1,'stroke="'+G+'" stroke-width=".4"');
+    b.l.n.forEach(function(s){g+=PK.T(b.x+bw/2,t,s,9.8,I,{a:'middle',b:1,f:f});t+=11.6});end=Math.max(end,y+bh);b.l.e.forEach(function(e){PK.wrap(e,24).forEach(function(s){g+=PK.T(b.x+bw/2,t,s,8.2,'#7A5A45',{a:'middle',i:1,f:f});t+=9.6})})});
+  return{g:g,w:wd(root),h:end,max:1.3}}
+/* Left to right: one column per generation, one colour per generation. */
+var GCOL=['#23395B','#A5472F','#2F7F6D','#96690F','#6C4C97','#3C6E9E','#8A3B62','#4F6B2A'];
+function drawColumns(root,pageOf,room,high){
+  var D=treeDepth(root),cw=Math.max(172,Math.min(360,room/D)),bw=cw-40,n=Math.floor((bw-22)/5.9),g='',I='#1D2430',m='#5B6573';
+  function body(u,d){var o=PK.wrap(u.p.n,n).map(function(s){return[s,10,I,1,12.5]}),c=GCOL[d%8],sm=Math.floor(n*1.16);function add(t,q){PK.wrap(t,sm).forEach(function(s){o.push([s,8.5,q,0,11])})}
+    if(years(u.p))add(years(u.p),m);if(u.ref!=null)add('See page '+pageOf(u.ref),c);
+    u.ms.forEach(function(x){add((x.wed?'Married to ':'Children with ')+x.p.n+(years(x.p)?' ('+years(x.p)+')':'')+(x.again!=null?', page '+pageOf(x.again):''),c)});
+    if(u.tell)add(u.tell,m);moreText(u).forEach(function(t){add(t,m)});return o}
+  function prep(u,d){var ws=[];u.ks.forEach(function(k){if(ws.indexOf(String(k.i))<0)ws.push(String(k.i))});u.ks.forEach(function(k){var mt=String(k.i)[0]==='m',o2=mt?other(k.p,k.who):null;k.tell=mt?k.who.n+'’s child'+(o2?' with '+o2.n:', other parent not recorded'):ws.length>1?(k.who?'With '+k.who.n:'Other parent not recorded'):'';prep(k,d+1)});u.o=body(u,d);u.hh=u.o.reduce(function(a,l){return a+l[4]},0)+12;u.t=Math.max(u.hh+10,u.ks.reduce(function(a,k){return a+k.t},0))}
+  prep(root,0);
+  /* a small family spreads out to use the sheet */
+  var leaves=(function c(u){return u.ks.length?u.ks.reduce(function(a,k){return a+c(k)},0):1})(root),pad=Math.max(0,Math.min(46,(high-34-root.t)/leaves));
+  (function sp(u){u.t=u.ks.length?Math.max(u.hh+10,u.ks.reduce(function(a,k){return a+sp(k)},0)):u.t+pad;return u.t})(root);var off=Math.max(0,(high-34-root.t)/2);
+  function go(u,y,d){var x=d*cw,cy=y+u.t/2,ks=u.ks.reduce(function(a,k){return a+k.t},0),k0=y+(u.t-ks)/2,c=GCOL[d%8];
+    u.ks.forEach(function(k){var z=k0+k.t/2,a=x+bw,b=(d+1)*cw,mx=(a+b)/2;g+='<path d="M'+a+' '+cy.toFixed(1)+' C'+mx+' '+cy.toFixed(1)+' '+mx+' '+z.toFixed(1)+' '+b+' '+z.toFixed(1)+'" fill="none" stroke="'+GCOL[(d+1)%8]+'" stroke-width="1.7" stroke-opacity=".6"/>';go(k,k0,d+1);k0+=k.t});
+    var t=cy-u.hh/2;g+=PK.R(x,t,bw,u.hh,'#F3F5F9',7)+PK.R(x,t,5,u.hh,c,2.5);var q=t+5;u.o.forEach(function(l){g+=PK.T(x+14,q+l[4]-2.5,l[0],l[1],l[2],{b:l[3]});q+=l[4]})}
+  go(root,34+off,0);for(var d=0;d<D;d++)g+=PK.R(d*cw,0,bw,20,GCOL[d%8],10)+PK.T(d*cw+bw/2,13.8,d<4?['First generation','Children','Grandchildren','Great-grandchildren'][d]:'Generation '+(d+1),9,'#ffffff',{a:'middle',b:1});
+  return{g:g,w:D*cw-40,h:34+root.t+off,max:1.15}}
+/* The pages. paper 'auto' takes the smallest sheet on which names stay easy to read. */
+function treePages(head,style,paper){
+  var data=treeData(head),her=style==='heritage',big=mainFam(),name=head?famName(head):big,pageOf=function(i){return i+1};
+  if(!data.trees.length)throw new Error('Add someone to the tree first.');
+  /* lay one tree on one sheet, trying the ways that could make its names bigger */
+  function fit(z,t){var best=null;(her?[0,1]:[0,1]).forEach(function(way){
+    var tall=!her&&way===1,W=tall?z[1]:z[0],H=tall?z[0]:z[1],k=z[0]/842,aw=W-(her?96:72)*k,ah=H-(her?190:120)*k,mx=Math.max(1,k*.8),d,s;
+    if(her){d=drawHeritage(t.root,pageOf,way===1);s=Math.min(d.max*mx,aw/d.w,ah/d.h);var room=ah/s-d.h,dp=treeDepth(t.root);if(dp>1&&room>12){d=drawHeritage(t.root,pageOf,way===1,44+Math.min(70,room*.6/(dp-1)));s=Math.min(s,ah/d.h)}}
+    else{d=drawColumns(t.root,pageOf,aw,0);s=Math.min(d.max*mx,aw/d.w,ah/d.h);d=drawColumns(t.root,pageOf,aw/s+40,ah/s);s=Math.min(d.max*mx,aw/d.w,ah/d.h)}
+    d.s=s;d.k=k;d.aw=aw;d.ah=ah;d.W=W;d.H=H;if(!best||s>best.s*1.08)best=d});return best}
+  var pick=paper;if(!PAPERS[paper])pick=['A4','A3','A2','A1'].filter(function(z){return data.trees.every(function(t){return fit(PAPERS[z],t).s>=.8})})[0]||'A1';
+  var sz=PAPERS[pick],k=sz[0]/842,I=her?'#3B1D14':'#1D2430',m=her?'#7A5A45':'#5B6573',f=her?'Lora':'Jak',low=99;
+  var now=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}),tot=data.trees.length+(data.lonely.length?1:0);
+  var fits=data.trees.map(function(t){return fit(sz,t)}),W=sz[0],H=sz[1];
+  /* every page of one PDF is the same way round: tall when the first tree reads better that way */
+  var upright=!her&&fits.length>0&&fits[0].W<fits[0].H;if(upright){W=sz[1];H=sz[0]}
+  if(!her)fits=data.trees.map(function(t){var aw=W-72*k,ah=H-120*k,mx=Math.max(1,k*.8),d=drawColumns(t.root,pageOf,aw,0),s=Math.min(d.max*mx,aw/d.w,ah/d.h);d=drawColumns(t.root,pageOf,aw/s+40,ah/s);d.s=Math.min(d.max*mx,aw/d.w,ah/d.h);d.k=k;d.aw=aw;d.ah=ah;return d});
+  function frame(title,sub,i){var g,FW=W/k,FH=H/k;
+    if(her){g=PK.R(0,0,842,595,'#FBF4E4')+PK.R(18,18,806,559,'none',0,'stroke="#A8772A" stroke-width="2"')+PK.R(24,24,794,547,'none',0,'stroke="#A8772A" stroke-width=".7"')+PK.kente(36,32,770,7)+PK.kente(36,556,770,7)+PK.T(421,76,PK.clip(title,46),title.length>34?22:28,I,{a:'middle',b:1,f:f})+PK.T(421,96,PK.clip(sub,110),11,m,{a:'middle',i:1,f:f})+PK.L(351,107,491,107,'#A8772A',1)+PK.T(421,547,'Two rings mean a recorded marriage. A plain line means they have a child together · '+now+(tot>1?' · Page '+(i+1)+' of '+tot:''),8,m,{a:'middle',f:f})}
+    else g=PK.R(0,0,FW,FH,'#ffffff')+PK.R(0,0,10,FH,'#23395B')+PK.T(36,50,PK.clip(title,upright?34:50),title.length>(upright?26:38)?20:25,I,{b:1})+PK.T(36,69,PK.clip(sub,upright?88:120),10,m)+PK.T(36,FH-17,'Read it from left to right. Each colour is one generation.',8,m)+PK.T(FW-36,FH-17,now+(tot>1?' · Page '+(i+1)+' of '+tot:''),8,m,{a:'end'});
+    return '<g transform="scale('+k.toFixed(4)+')">'+g+'</g>'}
+  var pages=data.trees.map(function(t,i){var d=fits[i],n=Object.keys(treeCount(t.root)).length,dp=treeDepth(t.root),x=her?(W-d.w*d.s)/2:36*k,y=her?118*k+(d.ah-d.h*d.s)/2+4*k:86*k;low=Math.min(low,d.s*(her?9.8:10));
+    var sub=(head?'A section of '+big+' · ':i?'Also in '+big+' · ':'')+dp+(dp===1?' generation':' generations')+' · '+n+(n===1?' person':' people')+' · from '+t.p.n;
+    return{w:W,h:H,g:frame(i?t.p.n+'’s line':name,sub,i)+'<g transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+') scale('+d.s.toFixed(4)+')">'+d.g+'</g>'}});
+  if(data.lonely.length){var g='';data.lonely.forEach(function(p,i){var cn=upright?2:3,c=i%cn,r=Math.floor(i/cn);if(r<20)g+=PK.T(60+c*250,140+r*19,PK.clip(p.n,34)+(years(p)?', '+years(p):''),10,I,{f:f})});if(data.lonely.length>20*(upright?2:3))g+=PK.T(60,525,'and '+(data.lonely.length-20*(upright?2:3))+' more',9,m,{f:f});
+    pages.push({w:W,h:H,g:frame('Not linked to anyone yet',data.lonely.length+(data.lonely.length===1?' person':' people')+' still to be joined to the tree',tot-1)+'<g transform="scale('+k.toFixed(4)+')">'+g+'</g>'})}
+  return{pages:pages,paper:pick,small:low<6.5,name:name}}
+function printSheet(){
+  var f=families(),st=store('opus_pstyle')||'heritage',pp=store('opus_ppaper')||'auto',sg=function(k,l,v){return '<div class="seg2" role="group">'+l.map(function(o){return '<button type="button" data-a="popt" data-g="'+k+'" data-v="'+o[0]+'" aria-pressed="'+(v===o[0])+'">'+o[1]+'</button>'}).join('')+'</div>'};
+  var b='<label class="fl">Who is on it<select class="fsel" id="prWho"><option value="">The whole family: '+esc(mainFam())+'</option>'+f.map(function(x){return '<option value="'+esc(x.h.n)+'"'+(S.prWho===x.h.n?' selected':'')+'>'+esc(x.name)+', from '+esc(x.h.n)+'</option>'}).join('')+'</select></label>'+
+    '<div class="caps">Design</div>'+sg('pstyle',[['heritage','Heritage'],['columns','Left to right']],st)+'<p class="hint">'+(st==='heritage'?'Framed, with a kente border. Good for the wall or as a gift.':'One column for each generation. Good for a big family and long names.')+'</p>'+
+    '<div class="caps">Paper</div>'+sg('ppaper',[['auto','Best fit'],['A4','A4'],['A3','A3']],pp)+'<p class="hint">Best fit takes a bigger sheet only when names would be too small on A4.</p>'+
+    '<button type="button" class="cta" data-a="makeTree">Make PDF</button>';
+  return shell('Print a family tree',b)}
+function treeReady(){var r=S.pdf;return shell('Your PDF is ready','<p class="hint"><b>'+esc(r.name)+'</b><br>'+(r.count>1?r.count+' pages, ':'')+'for '+r.paper+' paper.'+(r.paper!=='A4'&&S.prAuto?' Your family needs the bigger sheet so names stay easy to read. A print shop can print it, or go back and choose A4 to print it smaller.':'')+(r.small?' Names will be small on this paper. For bigger names choose Best fit.':'')+'</p><button type="button" class="cta" data-a="pdfPrint">'+(r.share?'Print, save or share':'Print')+'</button><a class="cta s" href="'+r.url+'" download="'+esc(r.name)+'" target="_blank" rel="noopener">'+(r.share?'Open the PDF':'Save the PDF')+'</a><button type="button" class="lnk" data-a="printTree">Back to the choices</button>')}
+function makeTree(){
+  var w=S.prWho&&by[S.prWho]?by[S.prWho]:null,st=store('opus_pstyle')||'heritage',pp=store('opus_ppaper')||'auto',o;
+  try{o=treePages(w,st,pp)}catch(e){fail(e);return}
+  var nm=o.name+(/tree$/i.test(o.name)?'':' tree');busy(true,'Making the PDF…');
+  PK.make(o.pages,nm).then(function(blob){busy(false);S.pdf=PK.ready(blob,PK.safe(nm)+'.pdf');S.pdf.paper=o.paper;S.pdf.small=o.small;S.pdf.count=o.pages.length;S.prAuto=pp==='auto';S.sheet='pdf';paintSheet()}).catch(function(e){busy(false);fail(e)})}
+
 /* ---------- theme ---------- */
 function applyTheme(){var t=store('opus_theme')||'device';if(t==='device')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',t);var tc=document.getElementById('tc'),bg=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();if(tc&&bg)tc.setAttribute('content',bg)}
 
@@ -1133,6 +1282,10 @@ document.addEventListener('click',function(e){
     case 'member':var nm=el.getAttribute('data-n');S.member=nm?(S.data.members||[]).filter(function(m){return m.name===nm})[0]:{};S.sheet='member';S.form=null;paintSheet();return;
     case 'saveMember':saveMemberForm();return;
     case 'mActive':var mm=S.member;run('saveMember',[S.token,{name:mm.name,active:!mm.active}]).then(function(list){S.data.members=list;S.sheet=null;paintSheet();toast(mm.active?mm.name+' can no longer sign in.':mm.name+' can sign in again.');render(true)}).catch(function(){});return;
+    case 'printTree':if(el.hasAttribute('data-h'))S.prWho=el.getAttribute('data-h');S.form=null;S.sheet='print';paintSheet();return;
+    case 'popt':store('opus_'+el.getAttribute('data-g'),el.getAttribute('data-v'));paintSheet();return;
+    case 'makeTree':makeTree();return;
+    case 'pdfPrint':if(S.pdf)PK.print(S.pdf);return;
     case 'book':familyBook();return;
     case 'excel':exportExcel();return;
     case 'theme':store('opus_theme',el.getAttribute('data-v'));applyTheme();render(true);return;
@@ -1171,6 +1324,7 @@ document.addEventListener('input',function(e){
 });
 document.addEventListener('change',function(e){
   var t=e.target;
+  if(t.id==='prWho'){S.prWho=t.value;return}
   if(t.id==='ra'){S.ra=t.value;render(true)}
   if(t.id==='rb'){S.rb=t.value;render(true)}
   if(t.id==='meSel'){var v=t.value;run('setMyPerson',[S.token,v]).then(function(p){S.data.me.person=p;toast(p?'Relations now show from '+p+'.':'Saved.');render(true)}).catch(function(){})}
