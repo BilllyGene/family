@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#23262F" id="tc">
 <script>
 /* OPUS FAMILY · one file for Apps Script (file "Index") and GitHub (index.html). Keep both the same. */
-var OPUS_BUILD = 'OPUS FAMILY 2026-12-23 PRINT';
+var OPUS_BUILD = 'OPUS FAMILY 2026-12-24 WALL';
 window.__IN_GAS = /\.googleusercontent\.com$/.test(location.hostname);
 </script>
 <link rel="manifest" href="manifest.webmanifest">
@@ -105,7 +105,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .pp{width:118px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 6px 10px;display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;color:var(--text);box-shadow:0 8px 20px -16px var(--shadow)}
 .pp b{font-size:13px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:31px}
 .pp small{font-size:11.5px;color:var(--muted);line-height:1.2}
-.pp.j{border-style:dashed}
+.pp.j{}
 .me{border:2px solid var(--brand);text-align:center;padding:14px 10px}
 .me .duo{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
 .me .pp{box-shadow:none;width:128px}
@@ -151,7 +151,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .tr .bl{fill:var(--muted);font-size:11px;font-weight:800;opacity:.85}
 .tr .cd{cursor:pointer}
 .tr .cd .bg{fill:var(--card);stroke:var(--line2);stroke-width:1.2;filter:drop-shadow(0 5px 9px var(--shadow))}
-.tr .cd.mi .bg{stroke-dasharray:5 4}
+.tr .cd.mi .bg{}
 .tr .cd.lit .bg{stroke:var(--brand);stroke-width:1.8}
 .tr .cd.on .bg{stroke:var(--brand);stroke-width:2.8;fill:var(--tint)}
 .tr .cd:hover .bg{stroke:var(--brand)}
@@ -229,6 +229,22 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .card{border-radius:24px}.card.row{background:var(--card)}
 .card.hero{background:var(--hero);color:var(--hi)}.card.hero .l,.card.hero p,.card.hero .hb,.card.hero .hb b{color:var(--hi)}
 .card.hero .hb>i{background:color-mix(in srgb,var(--hi) 20%,transparent)}.card.hero .hb i i{background:var(--hi)}
+/* 24 Dec: dates, wall, photos, notes, gentler tree */
+.dp .opt{font-weight:600;color:var(--muted)}
+.dp3{display:grid;grid-template-columns:minmax(0,92px) minmax(0,1fr) minmax(0,84px);gap:6px;margin-top:4px}
+.dp3 select,.dp3 input{display:block;width:100%;min-height:46px;border-radius:12px;border:1px solid var(--line2);background:var(--card);color:var(--text);font:600 15px "Plus Jakarta Sans",sans-serif;padding:0 8px}
+.dpo{font-size:12px;color:var(--muted);font-weight:700;margin:5px 2px 0}.dpo.ok{color:var(--good)}.dpo.bad{color:var(--bad)}
+.wall .post{border-top:1px solid var(--line);padding:10px 0}.wall .post:first-child{border-top:0}
+.post .ph{display:flex;gap:9px;align-items:center;margin:0 0 6px}.post .ph b{display:block;font-size:14px}.post .ph small{display:block;font-size:12px;color:var(--muted)}
+.post p{margin:0 0 6px;font-size:14px;white-space:pre-wrap}
+.pimg{display:block;width:100%;max-height:340px;object-fit:cover;border-radius:14px;background:var(--raised);min-height:120px;margin:0 0 6px}
+.pfimg{display:block;width:100%;max-height:360px;object-fit:cover;border-radius:16px;background:var(--raised);min-height:160px}
+.nadd{display:flex;gap:8px;align-items:flex-end;margin-top:8px}.nadd textarea{flex:1;min-height:46px;border-radius:12px;border:1px solid var(--line2);background:var(--card);color:var(--text);font:500 14.5px "Plus Jakarta Sans",sans-serif;padding:10px 12px;resize:vertical}
+.find{display:flex;align-items:center;gap:8px;min-height:46px;border-radius:999px;background:var(--card);border:1px solid var(--line2);padding:0 14px;margin:0 0 10px;color:var(--muted)}
+.find input{flex:1;border:0;background:transparent;color:var(--text);font:500 16px "Plus Jakarta Sans",sans-serif;outline:0;min-width:0}
+.remb{border-left:4px solid var(--brand)}.remb p{margin:0;font-size:14px}
+.tr .cf{fill:color-mix(in srgb,var(--brand) 7%,transparent);stroke:color-mix(in srgb,var(--brand) 32%,transparent);stroke-width:1.5}
+.prv{display:block;max-width:100%;max-height:220px;border-radius:12px;margin:6px 0}
 </style>
 </head>
 <body>
@@ -374,7 +390,31 @@ function looksSame(x,y){var a=nk(x),b=nk(y);if(!a||!b)return false;if(a===b)retu
   if(sh.length>=2)return sh.every(function(t){return lo.some(function(u){return tm(t,u)})});
   return sh[0].length>2&&lo.length<=2&&lo.some(function(u){return tm(sh[0],u)})}
 function similarTo(name,pool){return(pool||P).filter(function(p){return looksSame(name,p.n)}).slice(0,6)}
-function fullDate(s){s=String(s||'').trim();var m;
+var MONL=['January','February','March','April','May','June','July','August','September','October','November','December'];
+/* Reads a date however it was typed: 12 Mar 1948, 12th March 48, 12/3/1948, March 12 1948, Mar 1948, 1948. A two-figure year is this century if not later than this year. */
+function fixY(y){y=+y;if(y<100){var cy=new Date().getFullYear()%100;y+=y<=cy?2000:1900}return y}
+function parseD(s){s=String(s||'').trim().toLowerCase().replace(/(\d+)(st|nd|rd|th)\b/g,'$1').replace(/[,.]/g,' ').replace(/\s+/g,' ').trim();var o={d:'',m:'',y:''},m;if(!s)return o;
+  if((m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/)))return{d:+m[3],m:+m[2]-1,y:+m[1]};
+  if((m=s.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{2}|\d{4})$/)))return{d:+m[1],m:+m[2]-1,y:fixY(m[3])};
+  var mon=function(w){for(var i=0;i<12;i++)if(w.length>=3&&MONL[i].toLowerCase().indexOf(w)===0)return i;return -1},d='',mo=-1,y='';
+  s.split(/[\s\/-]+/).forEach(function(w){if(/^[a-z]+$/.test(w)){if(mon(w)>=0)mo=mon(w)}else if(/^\d{3,4}$/.test(w))y=+w;else if(/^\d{1,2}$/.test(w)){if(d!==''&&y==='')y=fixY(w);else if(+w>=1&&+w<=31&&d==='')d=+w}});
+  if(mo<0&&d!==''&&y===''){y=fixY(d);d=''}if(mo<0)d='';
+  return{d:d,m:mo>=0?mo:'',y:y}}
+function fmtD(o){var p=[];if(o.m!==''&&o.m!=null){if(o.d)p.push(o.d);p.push(MONL[o.m].slice(0,3))}if(o.y)p.push(o.y);return p.join(' ')}
+function dpRead(w){var g=function(f){var e=w.querySelector('[data-dpf='+f+']');return e?e.value.trim():''},o={d:g('d')?+g('d'):'',m:g('m')!==''?+g('m'):'',y:''},yt=g('y'),err='';
+  if(yt){if(!/^\d{2}$|^\d{4}$/.test(yt))err='Type the year as 4 numbers, like 1948.';else{o.y=fixY(yt);if(o.y>new Date().getFullYear())err=o.y+' is in the future.';else if(o.y<1700)err='Check the year.'}}
+  if(o.d&&o.m!==''){var md=new Date(o.y||2000,o.m+1,0).getDate();if(o.d>md)err=MONL[o.m]+' has '+md+' days.'}
+  if(o.d&&o.m==='')err='Pick the month too, or leave the day empty.';
+  return{o:o,err:err,typed:yt}}
+function dpMsg(w,hint){var r=dpRead(w),out=w.querySelector('.dpo'),hid=w.querySelector('input[type=hidden]');
+  var v=r.err?'':fmtD(r.o);hid.value=v;
+  out.className='dpo'+(r.err?' bad':v?' ok':'');
+  out.textContent=r.err||(v?'Saved as '+v+(r.typed&&r.typed.length===2?' (you typed '+r.typed+')':'')+(w.getAttribute('data-born')&&r.o.d&&r.o.y?' · birthday reminders on':''):(hint||'Leave empty if not known. A year alone is fine.'))}
+function datePick(id,val,label,hint,born){var o=parseD(val),days='<option value="">Day: not sure</option>';for(var i=1;i<=31;i++)days+='<option'+(o.d===i?' selected':'')+'>'+i+'</option>';
+  var mons='<option value="">Month: not sure</option>'+MONL.map(function(n,i){return '<option value="'+i+'"'+(o.m===i?' selected':'')+'>'+n+'</option>'}).join('');
+  var v=fmtD(o);
+  return '<div class="fl dp" data-dp="'+id+'" data-hint="'+esc(hint||'')+'"'+(born?' data-born="1"':'')+'>'+esc(label)+' <span class="opt">· optional</span><div class="dp3"><select data-dpf="d" aria-label="'+esc(label)+' day">'+days+'</select><select data-dpf="m" aria-label="'+esc(label)+' month">'+mons+'</select><input data-dpf="y" inputmode="numeric" maxlength="4" placeholder="Year" value="'+(o.y||'')+'" aria-label="'+esc(label)+' year" autocomplete="off"></div><input type="hidden" id="'+id+'" value="'+esc(v)+'"><p class="dpo'+(v?' ok':'')+'">'+esc(v?'Saved as '+v:(hint||'Leave empty if not known. A year alone is fine.'))+'</p></div>'}
+function fullDate(s){var o=parseD(s);if(o.d&&o.m!==''&&o.y)return{d:o.d,m:o.m,y:o.y};return null;var m;
   if((m=s.match(/^(\d{1,2})\s+([A-Za-z]{3})[a-z]*\.?\s+(\d{4})$/))){var mo=MON.indexOf(m[2].toLowerCase());return mo<0?null:{d:+m[1],m:mo,y:+m[3]}}
   if((m=s.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/)))return{d:+m[1],m:+m[2]-1,y:+m[3]};
   if((m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/)))return{d:+m[3],m:+m[2]-1,y:+m[1]};return null}
@@ -474,6 +514,7 @@ function tree(sel,scale){
   var L=lay(),lit=litSet(sel),s='';
   s+='<svg class="tr" viewBox="0 0 '+L.w+' '+L.h+'" width="'+Math.round(L.w*scale)+'" height="'+Math.round(L.h*scale)+'" role="img" aria-label="Family tree of '+esc(mainFam())+'">';
   for(var g=0;g<L.depth;g++){var yy=PY+g*GH-(GH-H)/2;if(g%2===0)s+='<rect class="band" x="0" y="'+Math.max(0,yy)+'" width="'+L.w+'" height="'+GH+'"/>';s+='<text class="bl" x="16" y="'+(PY+g*GH+H/2+4)+'">Gen '+rom(rootLv()+g)+'</text>'}
+  L.links.forEach(function(k){if(k.t==='c'&&k.w){var fx=k.x1-W-8;s+='<rect class="cf" x="'+fx+'" y="'+(k.y-H/2-8)+'" width="'+(k.x2+W+8-fx)+'" height="'+(H+16)+'" rx="22"/>'}});
   L.links.forEach(function(k){
     if(k.t==='c'){var mx=(k.x1+k.x2)/2;s+='<path class="ln" d="M'+k.x1+','+k.y+'H'+k.x2+'"/>'+(k.w?'<circle class="rg" cx="'+(mx-3)+'" cy="'+k.y+'" r="4.5"/><circle class="rg" cx="'+(mx+3)+'" cy="'+k.y+'" r="4.5"/>':'');return}
     k.kids.forEach(function(c){s+='<path class="ln" style="stroke:'+branchColour(c.c)+';opacity:.75" d="'+elbow(k.ax,k.ay,k.by,c.x,c.y)+'"/>'});
@@ -483,7 +524,7 @@ function tree(sel,scale){
     var f=fem(p),cls='cd'+(isBlood(p)?'':' mi')+(p.n===sel?' on':'')+(lit[p.n]?' lit':'');
     s+='<g class="'+cls+'" data-k="'+esc(p.n)+'" transform="translate('+v.x+','+v.y+')"><title>'+esc(p.n)+'</title><rect class="bg" width="'+W+'" height="'+H+'" rx="16"/>'+
       '<g class="'+(p.d||tooOld(p)?'dd':'')+'"><circle class="ac'+(f?' f':'')+'" cx="32" cy="32" r="20"/><text class="ai'+(f?' f':'')+'" x="32" y="32">'+esc(ini(p.n))+'</text></g>'+
-      '<text class="cn" x="62" y="28">'+esc(trunc(p.n,17))+'</text><text class="cy" x="62" y="46">'+esc(years(p)||(marriedIn(p)?'married in':''))+'</text>';
+      '<text class="cn" x="62" y="28">'+esc(trunc(p.n,17))+'</text><text class="cy" x="62" y="46">'+esc(years(p))+'</text>';
     if(p.n===me().person)s+='<rect class="yb" x="'+(W-42)+'" y="-9" width="36" height="18" rx="9"/><text class="yt" x="'+(W-24)+'" y="0">you</text>';
     s+='</g>';
   });
@@ -507,7 +548,7 @@ function personBody(p,lap){
   if(!p)return '<div class="empty"><h4>No one picked</h4><p>Tap a name on the tree.</p></div>';
   var ps=SP(p),ks=K(p),r=rel(p),fh=famHead(p);
   var died=p.d?(p.d+(ageOf(p)?' · '+ageOf(p):'')):tooOld(p)?'Not known':(ageOf(p)||'Not known');
-  var h='<div class="card"><div class="who">'+avat(p,true)+'<div><h4>'+esc(p.n)+youTag(p)+'</h4>'+(r&&r!=='you'?'<span class="pill">'+esc(r.charAt(0).toUpperCase()+r.slice(1))+'</span> ':'')+'<span class="pill n">'+esc(famName(fh))+'</span>'+(marriedIn(p)?' <span class="pill n">Married in</span>':'')+'</div></div>'+
+  var h='<div class="card"><div class="who">'+avat(p,true)+'<div><h4>'+esc(p.n)+youTag(p)+'</h4>'+(r&&r!=='you'?'<span class="pill">'+esc(r.charAt(0).toUpperCase()+r.slice(1))+'</span> ':'')+'<span class="pill n">'+esc(famName(fh))+'</span>'+'</div></div>'+
     '<div class="fx"><div><small>Born</small><b>'+esc(p.b||'Not known')+'</b></div><div><small>'+(p.d||tooOld(p)?'Died':'Age')+'</small><b>'+esc(died)+'</b></div><div><small>Children</small><b>'+ks.length+'</b></div></div>'+
     '</div>'+storyBlock(p,own0(p));
   var cl=canLink(p),own=own0(p),pr='';
@@ -529,9 +570,20 @@ function personBody(p,lap){
 var own0=function(p){return !!p&&me().person===p.n};
 var first=function(n){return String(n||'').split(' ')[0]};
 function storyBlock(p,own){
-  var h='<div class="caps">Their story</div><div class="card">'+(p.note?'<p class="pn" style="margin:0">'+esc(p.note)+'</p>':'<p class="hint" style="margin:0">'+(canEdit()||own?'How they lived and what they were like, in a few lines. Add it with Edit.':'No story yet.')+'</p>')+'</div>';
-  var l=(S.data.stories||[]).filter(function(x){return x.about===p.n}),k=me().keeper;
-  h+='<div class="caps">Stories and memories</div><div class="card">'+l.map(function(x){
+  var all=(S.data.stories||[]).filter(function(x){return x.about===p.n}),k=me().keeper;
+  var pf=all.filter(function(x){return kindOf(x)==='profile'&&x.photo&&(x.shown||x.mine||k)}).slice(-1)[0];
+  var notes=all.filter(function(x){return kindOf(x)==='note'});
+  var posts=all.filter(function(x){return kindOf(x)==='story'||kindOf(x)==='photo'});
+  var h='';
+  if(pf)h+='<div class="card" style="padding:8px">'+photoTag(pf.photo,'pfimg')+(!pf.shown?'<div class="by" style="margin-top:6px"><span class="pill w">'+(k?'Hidden':'Waiting for the keeper')+'</span><span class="grow"></span>'+(k?'<button type="button" class="tiny p" data-a="stShow" data-id="'+esc(pf.id)+'" data-v="1">Show</button>':'')+'</div>':'')+'</div>';
+  h+='<button type="button" class="row add" data-a="story" data-n="'+esc(p.n)+'" data-kind="profile" style="margin:0 0 6px"><span class="mi a">+</span><span class="t"><b>'+(pf?'Change the photo':'Add a photo of '+esc(own?'yourself':first(p.n)))+'</b><small>Optional. The family keeper shows it to the family.</small></span><span class="chev">›</span></button>';
+  h+='<div class="caps">Notes from the family</div><div class="card">'+notes.map(function(x){return postHTML(x,false)}).join('')+
+    '<div class="nadd"><textarea id="nt" rows="2" maxlength="300" placeholder="A short note about '+esc(own?'yourself':first(p.n))+'…" aria-label="A short note"></textarea><button type="button" class="pick" data-a="noteAdd" data-n="'+esc(p.n)+'">Add</button></div><p class="hint" style="margin:6px 0 0">Shows straight away, with your name under it.</p></div>';
+  h+='<div class="caps">Stories and photos</div><div class="card">'+posts.map(function(x){return postHTML(x,false)}).join('')+
+    '<button type="button" class="row add" data-a="story" data-n="'+esc(p.n)+'"><span class="mi a">+</span><span class="t"><b>Write a story or add a photo</b><small>A memory, what they were like, something they taught you</small></span><span class="chev">›</span></button></div>';
+  h+='<div class="caps">Their story</div><div class="card">'+(p.note?'<p class="pn" style="margin:0">'+esc(p.note)+'</p>':'<p class="hint" style="margin:0">'+(canEdit()||own?'How they lived and what they were like, in a few lines. Add it with Edit.':'No story yet.')+'</p>')+'</div>';
+  return h;
+  var l=[];h+='<div class="card">'+l.map(function(x){
     var act='';if(k)act+='<button type="button" class="tiny'+(x.shown?'':' p')+'" data-a="stShow" data-id="'+esc(x.id)+'" data-v="'+(x.shown?'0':'1')+'">'+(x.shown?'Hide':'Show')+'</button>';
     if(k||x.mine)act+='<button type="button" class="tiny" data-a="stEdit" data-id="'+esc(x.id)+'">Edit</button><button type="button" class="tiny" data-a="stDel" data-id="'+esc(x.id)+'">Remove</button>';
     return '<div class="mem"><p>'+esc(x.text)+'</p><div class="by"><span>'+esc(x.writer)+(x.writer===me().name?' (you)':'')+' · '+esc(x.added)+'</span>'+(!x.shown?'<span class="pill w">'+(k?'Hidden':'Waiting for the keeper')+'</span>':'')+'<span class="grow"></span>'+act+'</div></div>'}).join('')+
@@ -551,11 +603,13 @@ function vHome(){
   var fams=families();
   var h='<div class="hd ph-only">'+brand()+'<button type="button" class="ib" data-a="go" data-s="more" aria-label="Birthday alerts">'+ic('bell',20)+(soon?'<span class="bub">'+soon+'</span>':'')+'</button></div><div class="kente ph-only" aria-hidden="true"></div>';
   if(!P.length)return h+'<div class="card empty"><h4>The tree is empty</h4><p>'+(canEdit()?'Start with the oldest person you know, then add their children.':'Nobody has been added yet.')+'</p>'+(canEdit()?'<button type="button" class="cta" data-a="add">'+ic('plus',20)+'Add the first person</button>':'')+'</div>';
-  h+='<div class="ttl lap-only"><h3>Home</h3></div><div class="grid2"><div>';
+  h+='<div class="ttl lap-only"><h3>Home</h3></div><label class="find">'+ic('search',18)+'<input id="hq" list="nmList" placeholder="Find someone in the family" autocomplete="off" aria-label="Find someone in the family"></label><div class="grid2"><div>';
+  var rm=remembering();if(rm.length)h+=rm.map(function(x){return '<button type="button" class="card remb row" data-k="'+esc(x.p.n)+'" style="padding:12px 15px">'+avat(x.p)+'<span class="t"><p>On this day in '+x.y+', <b style="display:inline">'+esc(x.p.n)+'</b> was born.</p><small>Forever in our hearts.</small></span></button>'}).join('');
   h+='<div class="card hero"><div class="l">The family</div><div class="v">'+P.length+(P.length===1?' person':' people')+'</div><p>'+depth+(depth===1?' generation':' generations')+', from '+esc(oldest)+' · '+P.filter(living).length+' living · '+fams.length+(fams.length===1?' section':' sections')+'</p>'+
     perGen.map(function(n,i){return '<div class="hb"><span>'+rom(i+1)+'</span><i><i style="width:'+Math.round(n/mx*100)+'%"></i></i><b>'+n+'</b></div>'}).join('')+'</div>';
   if(canEdit())h+='<button type="button" class="cta" data-a="add">'+ic('plus',20)+'Add a person</button>';
   h+=homeCards();
+  h+=wallBlock();
   h+='</div><div><div class="caps">Birthdays coming up</div><div class="card">'+(up.length?up.map(function(x){return '<button type="button" class="row" data-k="'+esc(x.p.n)+'">'+avat(x.p)+'<span class="t"><b>'+esc(x.p.n)+youTag(x.p)+' turns '+x.age+'</b><small>'+esc(dstr(x.nx))+(x.dd===0?' · today':x.dd===1?' · tomorrow':' · in '+x.dd+' days')+'</small></span><span class="pill g">'+(x.dd<=2?'Alert sent':'Alert '+esc(dshort(x.al)))+'</span></button>'}).join(''):'<div class="row"><span class="t"><small>No birthdays in the next 30 days. Birthdays need a full date in Born, such as 28 Dec 1947.</small></span></div>')+'</div>';
   if(canEdit()){var todo=P.filter(function(p){return !p.b}).map(function(p){return[p,'Birth year missing']}).concat(P.filter(function(p){return isBlood(p)&&p.n!==rootName()&&!p.fp&&!p.mp}).map(function(p){return[p,'Parents not recorded']}));
     if(todo.length)h+='<div class="caps">Finish these records</div><div class="card">'+todo.slice(0,S.allTodo?999:6).map(function(x){return '<button type="button" class="row" data-k="'+esc(x[0].n)+'"><span class="mi w">!</span><span class="t"><b>'+esc(x[0].n)+'</b><small>'+x[1]+'</small></span><span class="chev">›</span></button>'}).join('')+(todo.length>6&&!S.allTodo?'<button type="button" class="row" data-a="allTodo"><span class="t"><b>Show all '+todo.length+'</b></span></button>':'')+'</div>'}
@@ -588,10 +642,31 @@ function homeCards(){
     if(l.length)h+='<div class="caps">Not linked to anyone yet</div><div class="card"><p class="hint" style="margin:2px 0 4px">Open each one and use Add or link to join them to their family.</p>'+l.slice(0,S.allLone?999:6).map(function(p){return prow(p,'not linked yet')}).join('')+(l.length>6&&!S.allLone?'<button type="button" class="row" data-a="allLone"><span class="t"><b>Show all '+l.length+'</b></span></button>':'')+'</div>'}
   return h;
 }
+function remembering(){var T=today();return P.filter(function(p){return !living(p)}).map(function(p){var f=fullDate(p.b);return f&&f.d===T.getDate()&&f.m===T.getMonth()?{p:p,y:f.y}:null}).filter(Boolean)}
+/* stories, notes and photos: kind is story, note, photo or profile */
+var kindOf=function(x){return x.kind||'story'};
+function photoTag(id,cls){return id?'<img class="'+(cls||'pimg')+'" data-ph="'+esc(id)+'" alt="Photo">':''}
+function postHTML(x,withWho){var p=by[x.about],k=me().keeper,act='';
+  if(k)act+='<button type="button" class="tiny'+(x.shown?'':' p')+'" data-a="stShow" data-id="'+esc(x.id)+'" data-v="'+(x.shown?'0':'1')+'">'+(x.shown?'Hide':'Show')+'</button>';
+  if(k||x.mine)act+=(kindOf(x)!=='profile'?'<button type="button" class="tiny" data-a="stEdit" data-id="'+esc(x.id)+'">Edit</button>':'')+'<button type="button" class="tiny" data-a="stDel" data-id="'+esc(x.id)+'">Remove</button>';
+  var who=withWho&&p?'<div class="ph">'+avat(p)+'<span><b><button type="button" class="tl" data-k="'+esc(p.n)+'">'+esc(p.n)+'</button></b><small>'+(kindOf(x)==='note'?'Note':kindOf(x)==='profile'?'New photo':kindOf(x)==='photo'?'Photo':'Story')+' by '+esc(x.writer)+(x.writer===me().name?' (you)':'')+' · '+esc(x.added)+'</small></span></div>':'';
+  return '<div class="post mem">'+who+photoTag(x.photo)+(x.text?'<p>'+esc(x.text)+'</p>':'')+'<div class="by">'+(withWho?'':'<span>'+esc(x.writer)+(x.writer===me().name?' (you)':'')+' · '+esc(x.added)+'</span>')+(!x.shown?'<span class="pill w">'+(k?'Hidden':'Waiting for the keeper')+'</span>':'')+'<span class="grow"></span>'+act+'</div></div>'}
+function wallBlock(){var l=(S.data.stories||[]).filter(function(x){return x.shown&&by[x.about]}).slice().reverse();
+  var h='<div class="caps">Family wall</div><div class="card wall">';
+  if(!l.length)return h+'<p class="hint" style="margin:2px 0">Notes, stories and photos about the family show here. Open anyone’s page to write the first one.</p></div>';
+  return h+l.slice(0,S.allWall?200:6).map(function(x){return postHTML(x,true)}).join('')+(l.length>6&&!S.allWall?'<button type="button" class="row" data-a="allWall"><span class="t"><b>Show more</b></span></button>':'')+'</div>'}
+var PHC={};
+function loadPhotos(root){[].slice.call((root||document).querySelectorAll('img[data-ph]:not([src])')).forEach(function(im){var id=im.getAttribute('data-ph');
+  if(PHC[id]&&PHC[id]!==1){im.src=PHC[id];return}if(PHC[id]===1)return;PHC[id]=1;
+  call('getPhoto',S.token,id).then(function(src){PHC[id]=src;[].slice.call(document.querySelectorAll('img[data-ph="'+id+'"]')).forEach(function(x){x.src=src})}).catch(function(){delete PHC[id]})})}
+/* a photo is made smaller on the phone before it is sent, so it saves quickly */
+function shrink(file){return new Promise(function(res,rej){var fr=new FileReader();fr.onerror=function(){rej(new Error('Could not read that picture.'))};fr.onload=function(){var im=new Image();im.onerror=function(){rej(new Error('That file is not a picture this phone can read.'))};im.onload=function(){
+  var mx=1200,w=im.width,h=im.height,k=Math.min(1,mx/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.82))};im.src=fr.result};fr.readAsDataURL(file)})}
+function pickPhoto(inp){var f=inp.files&&inp.files[0];if(!f)return;busy(true,'Getting the photo ready…');shrink(f).then(function(d){busy(false);S.story.photo=d;var pv=$('#stPrev');if(pv){pv.src=d;pv.hidden=false}}).catch(function(e){busy(false);toast(e.message)})}
 function zoomFor(box){var L=lay();var w=(box&&box.clientWidth)||(innerWidth-30);return Math.max(.32,Math.min(1,(w-8)/L.w))}
 function vTree(){
   var lap=innerWidth>=900,p=by[S.focus]||by[rootName()];
-  var h='<div class="ttl"><h3>Tree</h3>'+(canEdit()?'<button type="button" class="ib" data-a="add" aria-label="Add a person">'+ic('plus',20)+'</button>':'')+'</div>';
+  var h='<div class="ttl"><h3>Tree</h3>'+(P.length?'<button type="button" class="cta s" data-a="printPick" style="width:auto;min-height:40px;margin:0;padding:0 14px">Print or PDF</button>':'')+(canEdit()?'<button type="button" class="ib" data-a="add" aria-label="Add a person">'+ic('plus',20)+'</button>':'')+'</div>';
   if(!P.length)return h+'<div class="card empty"><h4>No one yet</h4></div>';
   if(['one','whole','list'].indexOf(S.mode)<0)S.mode=lap?'whole':'one';
   h+='<div class="seg2" role="group" style="max-width:'+(lap?'420px':'none')+'">'+[['whole','Whole family'],['one','One section'],['list','List']].map(function(m){return '<button type="button" data-a="mode" data-v="'+m[0]+'" aria-pressed="'+(S.mode===m[0])+'">'+m[1]+'</button>'}).join('')+'</div>';
@@ -599,7 +674,7 @@ function vTree(){
   if(S.mode==='list')return h+'<p class="hint">'+esc(mainFam())+', from '+esc(rootName())+'. Each coloured line is one generation. ▸ opens a branch.</p>'+listView();
   var sel=lap?S.lap:S.focus;
   h+='<div class="chips">'+(lap?'<label class="srch" style="margin:0;min-width:220px;flex:1">'+ic('search',17)+'<input id="lq" list="nmList" placeholder="Find someone on the tree" autocomplete="off"></label>':'')+
-    '<button type="button" data-a="zout" aria-label="Smaller">−</button><button type="button" data-a="zfit">Fit</button><button type="button" data-a="zin" aria-label="Bigger">+</button><button type="button" data-a="openall">Open all sections</button><button type="button" data-a="printTree" data-h="">Print</button></div>';
+    '<button type="button" data-a="zout" aria-label="Smaller">−</button><button type="button" data-a="zfit">Fit</button><button type="button" data-a="zin" aria-label="Bigger">+</button><button type="button" data-a="openall">Open all sections</button></div>';
   return h+'<div class="box" id="tbox">'+tree(sel,S.zoom||.8).svg+'</div>'+(lap?'':'<p class="hint" style="margin-top:8px">Drag to move around. Tap a card for that person. A dashed tag opens a section. Two rings mean a marriage someone recorded.</p>');
 }
 function mini(p,main){return '<button type="button" class="pp'+(isBlood(p)||main?'':' j')+'" data-one="'+esc(p.n)+'">'+avat(p,main)+'<b>'+esc(p.n)+youTag(p)+'</b><small>'+esc(years(p)||'no dates yet')+'</small></button>'}
@@ -640,7 +715,7 @@ function vPeople(){
 }
 function plist(q){
   var m=P.filter(function(p){return !q||p.n.toLowerCase().indexOf(q)>=0}),depth=0,h='';P.forEach(function(p){var g=genOf(p);if(g)depth=Math.max(depth,g)});
-  for(var g=1;g<=depth;g++){var l=m.filter(function(p){return genOf(p)===g}).sort(byYr);if(l.length)h+='<div class="caps">Generation '+rom(g)+(g===1?' · the oldest known':'')+'</div><div class="card">'+l.map(function(p){return prow(p,marriedIn(p)?'married in':'')}).join('')+'</div>'}
+  for(var g=1;g<=depth;g++){var l=m.filter(function(p){return genOf(p)===g}).sort(byYr);if(l.length)h+='<div class="caps">Generation '+rom(g)+(g===1?' · the oldest known':'')+'</div><div class="card">'+l.map(function(p){return prow(p)}).join('')+'</div>'}
   var grp={};m.filter(function(p){return genOf(p)==null&&!lone(p)}).forEach(function(p){(grp[COMP[p.n]]=grp[COMP[p.n]]||[]).push(p)});
   Object.keys(grp).forEach(function(c){h+='<div class="caps">Another family line, not joined to the main tree yet</div><div class="card">'+grp[c].sort(function(a,b){return GL[a.n]-GL[b.n]||byYr(a,b)}).map(function(p){return prow(p,'Gen '+rom(GL[p.n])+' of this line')}).join('')+'</div>'});
   var o=m.filter(lone).sort(byYr);if(o.length)h+='<div class="caps">Not linked to anyone yet</div><div class="card">'+o.map(function(p){return prow(p,'not linked yet')}).join('')+'</div>';
@@ -678,7 +753,7 @@ function vMore(){
   var h='<div class="ttl"><h3>More</h3></div><div class="grid2"><div>';
   h+='<div class="caps">You</div><div class="card"><div class="row">'+(by[u.person]?avat(by[u.person]):'<span class="mi">'+esc(ini(u.name))+'</span>')+'<span class="t"><b>Signed in as '+esc(u.name)+'</b><small>'+esc(u.role==='Owner'?'Owner':d.roles&&d.roles[u.role]||u.role)+'</small></span><button type="button" class="act" data-a="signout" style="min-height:38px">Sign out</button></div>'+
     '<div class="row"><span class="mi">★</span><span class="t"><b>Which one is you</b><small>Shows how everyone is related to you</small></span><select class="sel" id="meSel" aria-label="Which one is you">'+opts(u.person,'Not on the tree')+'</select></div></div>';
-  h+='<div class="card"><button type="button" class="row" data-a="about"><span class="mi">✎</span><span class="t"><b>A few words about you</b><small>'+(d.answered?'Change your answers':'Five short questions. Two minutes.')+'</small></span><span class="chev">›</span></button>'+
+  h+='<div class="card"><button type="button" class="row" data-a="mine"><span class="mi">✎</span><span class="t"><b>What I’ve written</b><small>The people you’ve written notes and stories about</small></span><span class="chev">›</span></button><button type="button" class="row" data-a="about"><span class="mi">✎</span><span class="t"><b>A few words about you</b><small>'+(d.answered?'Change your answers':'Five short questions. Two minutes.')+'</small></span><span class="chev">›</span></button>'+
     (u.keeper?'<button type="button" class="row" data-a="review"><span class="mi">'+ic('people',18)+'</span><span class="t"><b>Stories to look at</b><small>'+(d.stories||[]).filter(function(x){return !x.shown}).length+' waiting · you decide what the family sees</small></span><span class="chev">›</span></button><button type="button" class="row" data-a="patterns"><span class="mi">'+ic('key',18)+'</span><span class="t"><b>Family patterns</b><small>Only the family keepers see this</small></span><span class="chev">›</span></button>':'')+'</div>';
   h+='<div class="caps">Your family</div><div class="card">';
   if(isOwner())h+='<label class="fl" style="margin:6px 0 10px">Name of the whole family<input id="ofIn" value="'+esc(st.familyName||'')+'" placeholder="'+esc(mainFam())+'" maxlength="60" autocomplete="off"></label><button type="button" class="cta s" data-a="saveOf">Save the family name</button>';
@@ -762,7 +837,7 @@ function linkHTML(){var L=S.link,p=by[L.who];if(!p)return '';var own=me().person
   var h='<div class="shbg" data-a="close"></div><div class="sheet" role="dialog" aria-label="Add or link"><div class="grab"></div><div class="ttl"><h3 style="font-size:17px">'+(own?'Your ':esc(p.n)+'’s ')+esc(w)+'</h3><button type="button" class="ib" data-a="close" aria-label="Close">×</button></div>';
   if(L.step==='new')return h+'<p class="hint">Only the name is needed. A birth year alone is fine.</p><label class="fl">Full name<input id="lkN" value="'+esc(np.name||'')+'" autocomplete="off" autocapitalize="words"></label>'+
     (L.rel==='father'||L.rel==='mother'?'':'<div class="fl">Gender<div class="seg2" role="group">'+['Male','Female'].map(function(g){return '<button type="button" data-a="gd" data-v="'+g+'" aria-pressed="'+(np.gender===g)+'">'+g+'</button>'}).join('')+'</div></div>')+
-    '<div class="two"><label class="fl">Born<input id="lkB" value="'+esc(np.born||'')+'" placeholder="1948 or 12 Mar 1948"></label><label class="fl">Died<input id="lkD" value="'+esc(np.died||'')+'" placeholder="Empty if alive"></label></div>'+
+    datePick('lkB',np.born,'Born','',1)+datePick('lkD',np.died,'Died','Empty if alive.')+
     '<p class="err" id="lkErr">'+esc(L.err||'')+'</p><button type="button" class="cta" data-a="lkadd">Add and link</button><button type="button" class="lnk" data-a="lkstep" data-v="pick">Back to the list</button></div>';
   if(L.step==='similar')return h+'<div class="card warnc"><p><b>Is '+esc(np.name)+' already in the family?</b></p><p class="hint" style="margin:0">These names look close. If one of them is the same person, link that one, so nobody is on the tree twice.</p></div><div class="card">'+pickRows(L.sim,'lkpick','Yes, link')+'</div><button type="button" class="cta s" data-a="lkaddsure">No, '+esc(np.name)+' is someone different</button></div>';
   if(L.step==='confirm')return h+'<div class="card warnc"><p>'+esc(L.msg)+'</p></div><button type="button" class="cta" data-a="lkgo">Link anyway</button><button type="button" class="lnk" data-a="lkstep" data-v="'+(L.spec&&L.spec.newPerson?'new':'pick')+'">Go back</button></div>';
@@ -797,7 +872,7 @@ function joinHTML(){var J=S.join,u=me(),p=by[u.person],n=J.step==='parents'?2:J.
   var h='<div class="shbg"></div><div class="sheet" role="dialog" aria-label="Join the family tree"><div class="grab"></div><div class="ttl"><h3>'+(n===1?'Find yourself':n===2?'Your parents':'Husband or wife, and children')+'</h3><button type="button" class="ib" data-a="jlater" aria-label="Do this later">×</button></div><div class="steps"><i class="on"></i><i'+(n>1?' class="on"':'')+'></i><i'+(n>2?' class="on"':'')+'></i></div>';
   if(J.step==='addme')return h+'<p class="hint">Only your name is needed. A birth year alone is fine.</p><label class="fl">Your full name<input id="jN" value="'+esc(np.name!=null?np.name:u.name)+'" autocomplete="off" autocapitalize="words"></label>'+
     '<div class="fl">Gender<div class="seg2" role="group">'+['Male','Female'].map(function(g){return '<button type="button" data-a="gd" data-v="'+g+'" aria-pressed="'+(np.gender===g)+'">'+g+'</button>'}).join('')+'</div></div>'+
-    '<label class="fl">Born<input id="jB" value="'+esc(np.born||'')+'" placeholder="1995 or 12 Mar 1995"></label>'+
+    datePick('jB',np.born,'Born','',1)+
     (J.sim&&J.sim.length?'<div class="card warnc"><p><b>Is one of these you?</b></p><p class="hint" style="margin:0">Someone may have added you already.</p></div><div class="card">'+pickRows(J.sim,'jme','That’s me')+'</div><button type="button" class="cta" data-a="jaddsure">No, add me as new</button>':'<p class="err" id="jErr">'+esc(J.err||'')+'</p><button type="button" class="cta" data-a="jadd">Add me</button>')+
     '<button type="button" class="lnk" data-a="jstep" data-v="find">Back to the list</button></div>';
   if(n===1)return h+'<p class="hint">Look for your name. If someone added you already, pick it, so you are not on the tree twice.</p><label class="srch">'+ic('search',18)+'<input id="jq" placeholder="Search names" value="'+esc(J.q||'')+'" autocomplete="off"></label><div class="card" id="jlist">'+joinRows(J)+'</div>'+
@@ -815,7 +890,9 @@ var WATCH=['Diabetes','High blood pressure','Sickle cell','Heavy drinking','Smok
 function keeperWords(){var k=(S.data.keepers||[]).filter(function(n){return n!==me().name});if(me().keeper)k.unshift('you');if(!k.length)return 'the family keeper reads';return k.length===1?(k[0]==='you'?'you read':k[0]+' reads'):k.slice(0,-1).join(', ')+' and '+k[k.length-1]+' read'}
 function shell(title,body,close){return '<div class="shbg" data-a="'+(close||'close')+'"></div><div class="sheet" role="dialog" aria-label="'+esc(title)+'"><div class="grab"></div><div class="ttl"><h3 style="font-size:17px">'+esc(title)+'</h3><button type="button" class="ib" data-a="'+(close||'close')+'" aria-label="Close">×</button></div>'+body+'</div>'}
 function storyHTML(){var T=S.story,p=by[T.about];if(!p)return '';var k=me().keeper;
-  return shell(T.id?'Change this story':'Write about '+(own0(p)?'yourself':p.n),'<label class="fl">'+(own0(p)?'Your story':'A memory, what they were like, something they taught you')+'<textarea id="stText" rows="7" maxlength="2000">'+esc(T.text||'')+'</textarea></label>'+
+  if(T.kind==='profile')return shell('A photo of '+(own0(p)?'you':p.n),'<label class="fl">Pick a photo<input type="file" id="stPhoto" accept="image/*"></label><img id="stPrev" class="prv" alt="The photo you picked"'+(T.photo?' src="'+T.photo+'"':' hidden')+'>'+
+    '<p class="hint">'+(k?'As a family keeper, it shows to the family straight away.':'It shows to the family once the family keeper has looked at it.')+' The photo is kept in the family’s own Google Drive.</p><p class="err" id="stErr"></p><button type="button" class="cta" data-a="stSave">Save the photo</button>');
+  return shell(T.id?'Change this story':'Write about '+(own0(p)?'yourself':p.n),(T.id?'':'<label class="fl">A photo (optional)<input type="file" id="stPhoto" accept="image/*"></label><img id="stPrev" class="prv" alt="The photo you picked"'+(T.photo?' src="'+T.photo+'"':' hidden')+'>')+'<label class="fl">'+(own0(p)?'Your story':'A memory, what they were like, something they taught you')+'<textarea id="stText" rows="7" maxlength="2000">'+esc(T.text||'')+'</textarea></label>'+
     '<p class="hint">Your name shows under it. '+(k?'As a family keeper, yours shows to the family straight away.':'New stories show to the family once the family keeper has looked at them.')+'</p><p class="err" id="stErr"></p><button type="button" class="cta" data-a="stSave">Save the story</button>')}
 /* sensitive topics (Config › SensitiveTopics) stay covered until someone taps them */
 function sensList(){var s=S.data&&S.data.settings&&S.data.settings.sensitive;return Array.isArray(s)?s:['Pornography','Masturbation']}
@@ -855,8 +932,13 @@ function reviewHTML(){var l=(S.data.stories||[]).filter(function(x){return !x.sh
 function sibsHTML(){var B=S.sibs,p=by[B.who];if(!p)return '';var ps=[p.fp,p.mp].filter(Boolean).map(function(x){return x.n}).join(' and ');
   return shell(first(p.n)+'’s brothers and sisters','<p class="hint">They get the same parents as '+esc(p.n)+': '+esc(ps)+'. Only names are needed.</p>'+B.rows.map(function(r,i){return '<div class="sibr"><input data-sib="'+i+'" data-f="name" value="'+esc(r.name||'')+'" placeholder="Name" autocomplete="off" autocapitalize="words"><input data-sib="'+i+'" data-f="born" value="'+esc(r.born||'')+'" placeholder="Year" inputmode="numeric"><select data-sib="'+i+'" data-f="gender"><option value="">Gender</option><option'+(r.gender==='Male'?' selected':'')+'>Male</option><option'+(r.gender==='Female'?' selected':'')+'>Female</option></select></div>'}).join('')+
     '<button type="button" class="lnk" data-a="sibMore" style="margin:0 0 8px">Another row</button>'+(B.warn?'<div class="card warnc"><p>'+esc(B.warn)+'</p></div>':'')+'<p class="err" id="sibErr">'+esc(B.err||'')+'</p><button type="button" class="cta" data-a="sibSave">'+(B.warn?'Add them anyway':'Add to the family')+'</button>')}
+function printPickHTML(){return shell('Print or save as PDF','<p class="hint">Pick what to print. You can save the PDF, share it or print it.</p><div class="card"><button type="button" class="row" data-a="printTree" data-h=""><span class="mi">'+ic('tree',18)+'</span><span class="t"><b>The tree</b><small>The whole family or one section, as a picture</small></span><span class="chev">›</span></button><button type="button" class="row" data-a="book"><span class="mi">PDF</span><span class="t"><b>The family book</b><small>Everyone’s record and the stories the family can see</small></span><span class="chev">›</span></button></div>')}
+function mineHTML(){var g={},order=[];(S.data.stories||[]).filter(function(x){return x.mine&&by[x.about]}).forEach(function(x){if(!g[x.about]){g[x.about]=[];order.push(x.about)}g[x.about].push(x)});
+  return shell('What I’ve written',order.length?'<p class="hint">Everyone you’ve written a note, story or photo about. Tap a name to open their page.</p><div class="card">'+order.map(function(n){var l=g[n],w=l.filter(function(x){return !x.shown}).length;return prow(by[n],l.length+(l.length===1?' item':' items')+(w?' · '+w+' waiting for the keeper':''))}).join('')+'</div>':'<div class="card empty"><p>Nothing yet. Open anyone’s page and add a short note.</p></div>')}
 function sheetHTML(){
   var f=S.form;
+  if(S.sheet==='printPick')return printPickHTML();
+  if(S.sheet==='mine')return mineHTML();
   if(S.sheet==='story'&&S.story)return storyHTML();
   if(S.sheet==='about')return aboutHTML();
   if(S.sheet==='patterns')return patternsHTML();
@@ -885,7 +967,7 @@ function sheetHTML(){
   '<div class="ttl"><h3>'+(f.orig?'Edit '+esc(f.orig):'Add a person')+'</h3><button type="button" class="ib" data-a="close" aria-label="Close">×</button></div>'+
   '<label class="fl">Full name<input id="fName" value="'+v('n')+'" autocomplete="off" autocapitalize="words"></label>'+
   '<div class="fl">Gender<div class="seg2" role="group">'+['Male','Female'].map(function(g){return '<button type="button" data-a="gd" data-v="'+g+'" aria-pressed="'+(f.g===g)+'">'+g+'</button>'}).join('')+'</div></div>'+
-  '<div class="two"><label class="fl">Born<input id="fBorn" value="'+v('b')+'" placeholder="1948 or 12 Mar 1948"></label><label class="fl">Died<input id="fDied" value="'+v('d')+'" placeholder="Empty if alive"></label></div>'+
+  datePick('fBorn',f.b,'Born','',1)+datePick('fDied',f.d,'Died','Empty if alive.')+
   '<label class="fl">Father<input id="fFather" list="nmList" value="'+v('f')+'" placeholder="Pick or type a name" autocomplete="off"></label><p class="nw" id="nw-fFather"></p>'+
   '<label class="fl">Mother<input id="fMother" list="nmList" value="'+v('m')+'" placeholder="Pick or type a name" autocomplete="off"></label><p class="nw" id="nw-fMother"></p>'+
   '<label class="fl">Husband or wife, only if married<input id="fSpouse" list="nmList" value="'+v('s')+'" placeholder="Several? Separate with commas" autocomplete="off"></label><p class="nw" id="nw-fSpouse"></p>'+
@@ -901,7 +983,7 @@ function openForm(mode,base){
   else S.form={};
   S.sheet=null;paintSheet();setTimeout(function(){var e=$('#fName');if(e&&!e.value)e.focus()},50);
 }
-function paintSheet(){$('#sheetWrap').innerHTML=sheetHTML()}
+function paintSheet(){$('#sheetWrap').innerHTML=sheetHTML();loadPhotos($('#sheetWrap'))}
 function newNames(id){var el=document.getElementById(id);if(!el)return[];return list(el.value).filter(function(n){return !by[n]})}
 function doLink(spec){var L=S.link;busy(true,'Linking…');
   call('linkPerson',S.token,spec).then(function(d){busy(false);setData(d);var on=spec.other||spec.newPerson.name,p=by[L.who];
@@ -955,6 +1037,7 @@ function render(keep){
   main.scrollTop=st;
   var box=$('#tbox');
   if(box){if(ts){box.scrollLeft=ts[0];box.scrollTop=ts[1]}else centre(box,lap?S.lap:S.focus)}
+  loadPhotos();
   document.title=mainFam()+' · Family tree';
 }
 function centre(box,name){var L=lay(),v=L.pos.get(by[name]),z=S.zoom||.8;if(!v){box.scrollLeft=Math.max(0,(L.w*z-box.clientWidth)/2);return}box.scrollLeft=v.x*z-box.clientWidth/2+W*z/2;box.scrollTop=Math.max(0,v.y*z-box.clientHeight/3)}
@@ -1191,10 +1274,17 @@ document.addEventListener('click',function(e){
     case 'allTodo':S.allTodo=1;render(true);return;
     case 'close':if((S.sheet==='link'||S.sheet==='merge'||S.sheet==='story'||S.sheet==='sibs'||S.sheet==='sec')&&(S.back==='person'||S.join)){S.sheet=S.join?'join':'person';S.back=null;S.link=null;S.merge=null;paintSheet();return}S.form=null;S.sheet=null;S.back=null;paintSheet();return;
     case 'allLone':S.allLone=1;render(true);return;
-    case 'story':S.back=S.sheet==='person'?'person':null;S.story={about:el.getAttribute('data-n')||cur,text:''};S.form=null;S.sheet='story';paintSheet();setTimeout(function(){var e=$('#stText');if(e)e.focus()},50);return;
+    case 'allWall':S.allWall=1;render(true);return;
+    case 'noteAdd':var nb=el.closest('.card'),nt=nb&&nb.querySelector('#nt'),nx=nt?nt.value.trim():'',nw=el.getAttribute('data-n');if(nx.length<2){toast('Write a few words first.');return}
+      run('addStory',[S.token,{about:nw,text:nx,kind:'note'}],'Adding…').then(function(d){setData(d);toast('Your note is on '+first(nw)+'’s page.');render(true);if(S.sheet==='person')paintSheet()}).catch(function(){});return;
+    case 'printPick':S.form=null;S.sheet='printPick';paintSheet();return;
+    case 'mine':S.form=null;S.sheet='mine';paintSheet();return;
+    case 'story':S.back=S.sheet==='person'?'person':null;S.story={about:el.getAttribute('data-n')||cur,text:'',kind:el.getAttribute('data-kind')||''};S.form=null;S.sheet='story';paintSheet();setTimeout(function(){var e=$('#stText');if(e)e.focus()},50);return;
     case 'stEdit':var se=(S.data.stories||[]).filter(function(x){return x.id===el.getAttribute('data-id')})[0];if(!se)return;S.back=S.sheet==='person'?'person':null;S.story={about:se.about,id:se.id,text:se.text};S.sheet='story';paintSheet();return;
-    case 'stSave':var stx=($('#stText').value||'').trim(),T=S.story;if(stx.length<3){$('#stErr').textContent='Write a few words first.';return}
-      (T.id?run('setStory',[S.token,T.id,{text:stx}]):run('addStory',[S.token,{about:T.about,text:stx}])).then(function(d){setData(d);toast(me().keeper?'Saved. The family can read it.':'Saved. It shows to the family once the keeper has looked at it.');var ab=T.about;S.story=null;storyBack(ab)}).catch(function(){});return;
+    case 'stSave':var T=S.story,stx=(($('#stText')||{}).value||'').trim();
+      if(T.kind==='profile'&&!T.photo){$('#stErr').textContent='Pick a photo first.';return}
+      if(T.kind!=='profile'&&!T.photo&&stx.length<3){$('#stErr').textContent='Write a few words, or pick a photo.';return}
+      (T.id?run('setStory',[S.token,T.id,{text:stx}]):run('addStory',[S.token,{about:T.about,text:stx,kind:T.kind==='profile'?'profile':T.photo?'photo':'story',photo:T.photo||''}],T.photo?'Saving the photo…':'Saving…')).then(function(d){setData(d);toast(me().keeper?'Saved. The family can read it.':'Saved. It shows to the family once the keeper has looked at it.');var ab=T.about;S.story=null;storyBack(ab)}).catch(function(){});return;
     case 'stShow':run('setStory',[S.token,el.getAttribute('data-id'),{shown:el.getAttribute('data-v')==='1'}]).then(function(d){setData(d);toast(el.getAttribute('data-v')==='1'?'The family can read it now.':'Hidden from the family.');render(true);paintSheet()}).catch(function(){});return;
     case 'stDel':if(!el.dataset.armed){el.dataset.armed='1';el.classList.add('on');el.textContent='Sure?';return}
       run('setStory',[S.token,el.getAttribute('data-id'),{remove:true}]).then(function(d){setData(d);toast('Story removed.');render(true);paintSheet()}).catch(function(){});return;
@@ -1316,6 +1406,7 @@ function saveMemberForm(){
 }
 document.addEventListener('input',function(e){
   var t=e.target;
+  if(t.getAttribute&&t.getAttribute('data-dpf')==='y'){var w=t.closest('.dp');if(w)dpMsg(w,w.getAttribute('data-hint'));return}
   if(t.id==='pq'){S.q=t.value;$('#plist').innerHTML=plist(S.q.toLowerCase());return}
   if(t.id==='lkq'&&S.link){S.link.q=t.value;$('#lklist').innerHTML=lkRows(S.link);return}
   if(t.id==='mgq'&&S.merge){S.merge.q=t.value;$('#mglist').innerHTML=mgRows(S.merge);return}
@@ -1324,6 +1415,9 @@ document.addEventListener('input',function(e){
 });
 document.addEventListener('change',function(e){
   var t=e.target;
+  if(t.hasAttribute&&t.hasAttribute('data-dpf')){var w=t.closest('.dp');if(w)dpMsg(w,w.getAttribute('data-hint'));return}
+  if(t.id==='stPhoto'){pickPhoto(t);return}
+  if(t.id==='hq'&&by[t.value]){showPerson(t.value);t.value='';return}
   if(t.id==='prWho'){S.prWho=t.value;return}
   if(t.id==='ra'){S.ra=t.value;render(true)}
   if(t.id==='rb'){S.rb=t.value;render(true)}
