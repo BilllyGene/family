@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#23262F" id="tc">
 <script>
 /* OPUS FAMILY · one file for Apps Script (file "Index") and GitHub (index.html). Keep both the same. */
-var OPUS_BUILD = 'OPUS FAMILY 2026-12-24 POSTS';
+var OPUS_BUILD = 'OPUS FAMILY 2026-12-24 PROFILE';
 window.__IN_GAS = /\.googleusercontent\.com$/.test(location.hostname);
 </script>
 <link rel="manifest" href="manifest.webmanifest">
@@ -245,6 +245,12 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .remb{border-left:4px solid var(--brand)}.remb p{margin:0;font-size:14px}
 .tr .cf{fill:color-mix(in srgb,var(--brand) 7%,transparent);stroke:color-mix(in srgb,var(--brand) 32%,transparent);stroke-width:1.5}
 .prv{display:block;max-width:100%;max-height:220px;border-radius:12px;margin:6px 0}
+.avp{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none;background:var(--raised)}
+.avbig{display:block;width:150px;height:150px;border-radius:50%;object-fit:cover;margin:8px auto 12px;background:var(--raised)}
+.avbigi{display:flex;align-items:center;justify-content:center;width:150px;height:150px;border-radius:50%;margin:8px auto 12px;background:var(--raised);font-size:44px;font-weight:800}
+.prof{display:flex;align-items:center;gap:12px;flex:1;min-width:0;text-align:left;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer}
+.pfbtn{display:flex;align-items:center;justify-content:center;gap:8px}
+.pfbtn input{display:none}
 </style>
 </head>
 <body>
@@ -752,10 +758,12 @@ function finder(){
   return h;
 }
 function hourOpts(sel){var o='';for(var h=0;h<24;h++)o+='<option value="'+h+'"'+(h===sel?' selected':'')+'>'+((h%12)||12)+':00 '+(h<12?'am':'pm')+'</option>';return o}
+/* your own profile photo: the newest one about you that the family can see, or that you sent */
+function myPf(){var u=me();if(!u.person)return null;return (S.data.stories||[]).filter(function(x){return x.about===u.person&&kindOf(x)==='profile'&&x.photo&&(x.shown||x.mine)}).slice(-1)[0]||null}
 function vMore(){
-  var d=S.data,u=me(),st=d.settings||{};
+  var d=S.data,u=me(),st=d.settings||{},pf=myPf();
   var h='<div class="ttl"><h3>More</h3></div><div class="grid2"><div>';
-  h+='<div class="caps">You</div><div class="card"><div class="row">'+(by[u.person]?avat(by[u.person]):'<span class="mi">'+esc(ini(u.name))+'</span>')+'<span class="t"><b>Signed in as '+esc(u.name)+'</b><small>'+esc(u.role==='Owner'?'Owner':d.roles&&d.roles[u.role]||u.role)+'</small></span><button type="button" class="act" data-a="signout" style="min-height:38px">Sign out</button></div>'+
+  h+='<div class="caps">You</div><div class="card"><div class="row"><button type="button" class="prof" data-a="myProfile" aria-label="Your profile and photo">'+(pf?photoTag(pf.photo,'avp'):by[u.person]?avat(by[u.person]):'<span class="mi">'+esc(ini(u.name))+'</span>')+'<span class="t"><b>'+esc(u.name)+'</b><small>'+esc(u.role==='Owner'?'Owner':d.roles&&d.roles[u.role]||u.role)+' · tap for your profile and photo</small></span></button><button type="button" class="act" data-a="signout" style="min-height:38px">Sign out</button></div>'+
     '<div class="row"><span class="mi">★</span><span class="t"><b>Which one is you</b><small>'+(by[u.person]&&!u.postAll&&!isOwner()?esc(u.person)+'. If that is wrong, ask the owner.</small></span>':'Shows how everyone is related to you</small></span><select class="sel" id="meSel" aria-label="Which one is you">'+opts(u.person,'Not on the tree')+'</select>')+'</div></div>';
   h+='<div class="card"><button type="button" class="row" data-a="mine"><span class="mi">✎</span><span class="t"><b>What I’ve written</b><small>The people you’ve written notes and stories about</small></span><span class="chev">›</span></button><button type="button" class="row" data-a="about"><span class="mi">✎</span><span class="t"><b>A few words about you</b><small>'+(d.answered?'Change your answers':'Five short questions. Two minutes.')+'</small></span><span class="chev">›</span></button>'+
     (u.keeper?'<button type="button" class="row" data-a="review"><span class="mi">'+ic('people',18)+'</span><span class="t"><b>Stories to look at</b><small>'+(d.stories||[]).filter(function(x){return !x.shown}).length+' waiting · you decide what the family sees</small></span><span class="chev">›</span></button><button type="button" class="row" data-a="patterns"><span class="mi">'+ic('key',18)+'</span><span class="t"><b>Family patterns</b><small>Only the family keepers see this</small></span><span class="chev">›</span></button>':'')+'</div>';
@@ -893,6 +901,17 @@ var ENJOY=['Music','Football','Church','Cooking','Farming','Business','Reading',
 var WATCH=['Diabetes','High blood pressure','Sickle cell','Heavy drinking','Smoking','Gambling','Homes splitting up','Children by several partners','Debt','Anger or fighting'];
 function keeperWords(){var k=(S.data.keepers||[]).filter(function(n){return n!==me().name});if(me().keeper)k.unshift('you');if(!k.length)return 'the family keeper reads';return k.length===1?(k[0]==='you'?'you read':k[0]+' reads'):k.slice(0,-1).join(', ')+' and '+k[k.length-1]+' read'}
 function shell(title,body,close){return '<div class="shbg" data-a="'+(close||'close')+'"></div><div class="sheet" role="dialog" aria-label="'+esc(title)+'"><div class="grab"></div><div class="ttl"><h3 style="font-size:17px">'+esc(title)+'</h3><button type="button" class="ib" data-a="'+(close||'close')+'" aria-label="Close">×</button></div>'+body+'</div>'}
+function profileHTML(){var u=me(),p=by[u.person],pf=myPf(),d=S.data;
+  var role=u.role==='Owner'?'Owner':(d.roles&&d.roles[u.role])||u.role;
+  var top=(pf?photoTag(pf.photo,'avbig'):'<div class="avbigi">'+esc(ini(p?p.n:u.name))+'</div>')+'<p style="text-align:center;margin:0 0 4px;font-weight:800;font-size:18px">'+esc(u.name)+'</p><p class="hint" style="text-align:center;margin:0 0 14px">'+esc(role)+(p?' · on the tree as '+esc(p.n):'')+'</p>';
+  if(!p)return shell('Your profile',top+'<div class="card"><p class="hint" style="margin:0">To add your photo, first pick which one is you: More › Which one is you. Then come back here.</p></div><button type="button" class="cta" data-a="close">OK</button>');
+  return shell('Your profile',top+'<label class="cta pfbtn">'+(pf?'Change your photo':'Add your photo')+'<input type="file" id="pfPhoto" accept="image/*"></label>'+
+    (pf?'<button type="button" class="lnk" data-a="pfDel" data-id="'+esc(pf.id)+'" style="display:block;margin:10px auto 0">Remove your photo</button>':'')+
+    '<p class="hint" style="margin:12px 0 0">Your photo shows on your page and beside your name, to the whole family. It is kept in the family’s own Google Drive.</p>'+
+    '<button type="button" class="lnk" data-k="'+esc(p.n)+'" style="display:block;margin:10px auto 0">Open your page on the tree</button>')}
+function pickMyPhoto(inp){var f=inp.files&&inp.files[0];if(!f)return;busy(true,'Getting the photo ready…');
+  shrink(f).then(function(dd){busy(false);return run('addStory',[S.token,{about:me().person,text:'',kind:'profile',photo:dd}],'Saving your photo…')})
+  .then(function(d){if(!d)return;setData(d);toast('Your photo is saved.');render(true);paintSheet()}).catch(function(e){busy(false);if(e&&e.message)toast(e.message)})}
 function storyHTML(){var T=S.story,p=by[T.about];if(!p)return '';var k=me().keeper;
   if(T.kind==='profile')return shell('A photo of '+(own0(p)?'you':p.n),'<label class="fl">Pick a photo<input type="file" id="stPhoto" accept="image/*"></label><img id="stPrev" class="prv" alt="The photo you picked"'+(T.photo?' src="'+T.photo+'"':' hidden')+'>'+
     '<p class="hint">'+(k?'As a family keeper, it shows to the family straight away.':'It shows to the family once the family keeper has looked at it.')+' The photo is kept in the family’s own Google Drive.</p><p class="err" id="stErr"></p><button type="button" class="cta" data-a="stSave">Save the photo</button>');
@@ -943,6 +962,7 @@ function sheetHTML(){
   var f=S.form;
   if(S.sheet==='printPick')return printPickHTML();
   if(S.sheet==='mine')return mineHTML();
+  if(S.sheet==='profile')return profileHTML();
   if(S.sheet==='story'&&S.story)return storyHTML();
   if(S.sheet==='about')return aboutHTML();
   if(S.sheet==='patterns')return patternsHTML();
@@ -1293,6 +1313,9 @@ document.addEventListener('click',function(e){
     case 'stShow':run('setStory',[S.token,el.getAttribute('data-id'),{shown:el.getAttribute('data-v')==='1'}]).then(function(d){setData(d);toast(el.getAttribute('data-v')==='1'?'The family can read it now.':'Hidden from the family.');render(true);paintSheet()}).catch(function(){});return;
     case 'stDel':if(!el.dataset.armed){el.dataset.armed='1';el.classList.add('on');el.textContent='Sure?';return}
       run('setStory',[S.token,el.getAttribute('data-id'),{remove:true}]).then(function(d){setData(d);toast('Story removed.');render(true);paintSheet()}).catch(function(){});return;
+    case 'myProfile':S.form=null;S.back=null;S.sheet='profile';paintSheet();return;
+    case 'pfDel':if(!el.dataset.armed){el.dataset.armed='1';el.textContent='Sure? Tap again to remove it';return}
+      run('setStory',[S.token,el.getAttribute('data-id'),{remove:true}]).then(function(d){setData(d);toast('Your photo is removed.');render(true);paintSheet()}).catch(function(){});return;
     case 'review':S.form=null;S.back=null;S.sheet='review';paintSheet();return;
     case 'about':openAbout();return;
     case 'aClose':S.sheet=null;S.ans=null;paintSheet();return;
@@ -1422,6 +1445,7 @@ document.addEventListener('change',function(e){
   var t=e.target;
   if(t.hasAttribute&&t.hasAttribute('data-dpf')){var w=t.closest('.dp');if(w)dpMsg(w,w.getAttribute('data-hint'));return}
   if(t.id==='stPhoto'){pickPhoto(t);return}
+  if(t.id==='pfPhoto'){pickMyPhoto(t);return}
   if(t.id==='hq'&&by[t.value]){showPerson(t.value);t.value='';return}
   if(t.id==='prWho'){S.prWho=t.value;return}
   if(t.id==='ra'){S.ra=t.value;render(true)}

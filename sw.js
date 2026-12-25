@@ -13,7 +13,7 @@
  * ▶ CHANGE THIS NAME EVERY TIME YOU UPLOAD A NEW VERSION (any new text works, e.g. add the date).
  *   Phones then throw away the old saved copy and take the new one.
  */
-const VERSION = 'opus-2026-12-24-posts';
+const VERSION = 'opus-2026-12-24-profile';
 
 const CACHE = 'opus-app-' + VERSION;
 const STORE_WAIT = 2000;      // longest wait for the phone's saved copy
